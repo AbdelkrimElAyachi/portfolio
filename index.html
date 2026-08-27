@@ -34,15 +34,15 @@
           >
         </li>
         <li>
-          <a href="#work" class="index-link" data-section="work"
+          <a href="#experience" class="index-link" data-section="experience"
             ><span class="index-dot"></span
-            ><span class="index-label" data-i18n="nav.work">Work</span></a
+            ><span class="index-label" data-i18n="nav.exp">Experience</span></a
           >
         </li>
         <li>
-          <a href="#lab" class="index-link" data-section="lab"
+          <a href="#work" class="index-link" data-section="work"
             ><span class="index-dot"></span
-            ><span class="index-label" data-i18n="nav.lab">Lab</span></a
+            ><span class="index-label" data-i18n="nav.work">Work</span></a
           >
         </li>
         <li>
@@ -74,11 +74,10 @@
         <p class="landing-greeting" data-i18n="landing.greeting">Hi, I'm</p>
         <h1 class="landing-name">Abdelkrim<br />El Ayachi</h1>
         <p class="landing-tagline" data-i18n="landing.tagline">
-          I build things for the web and break them on purpose.
+          I build robust systems for the web and verify them rigorously.
         </p>
         <p class="landing-sub" data-i18n="landing.sub">
-          Developer &amp; QA Tester — I write code, then I make sure it actually
-          works.
+          Software Engineer & Quality Enthusiast — Focused on building reliable, real-time applications and scalable architectures.
         </p>
         <a href="CV.pdf" download class="btn-download-cv">
           <svg
@@ -105,209 +104,396 @@
     </section>
 
     <!-- ═══════════════════════════════════════ -->
+    <!-- EXPERIENCE -->
+    <!-- ═══════════════════════════════════════ -->
+    <section id="experience" class="section section--experience">
+      <header class="section-header">
+        <span class="section-number">01</span>
+        <h2 class="section-title parallax-title" data-i18n="exp.title">Experience</h2>
+      </header>
+
+      <div class="experience-list">
+        <article class="experience-item">
+          <div class="experience-header">
+            <h3 class="experience-role" data-i18n="exp.involys.role">Tester</h3>
+            <span class="experience-company" data-i18n="exp.involys.company">INVOLYS</span>
+            <span class="experience-period" data-i18n="exp.involys.period">July 2024 – Present</span>
+          </div>
+          <p class="experience-desc" data-i18n="exp.involys.desc">
+            Tested the ERP Vectis module — manual functional and regression testing, plus automated test execution with Selenium. Reported and documented defects in Jira and followed them through the defect lifecycle with the development team.
+          </p>
+        </article>
+
+        <article class="experience-item">
+          <div class="experience-header">
+            <h3 class="experience-role" data-i18n="exp.albri.role">Web Developer Intern</h3>
+            <span class="experience-company" data-i18n="exp.albri.company">ALBRI WEB</span>
+            <span class="experience-period" data-i18n="exp.albri.period">July 2023 – Sept 2023</span>
+          </div>
+          <p class="experience-desc" data-i18n="exp.albri.desc">
+            Developed responsive themes and integrated custom plugins. Focused on performance optimization, SEO, and cross-browser compatibility to deliver high-quality web experiences.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════ -->
     <!-- THINGS I'VE BUILT -->
     <!-- ═══════════════════════════════════════ -->
     <section id="work" class="section section--work">
       <header class="section-header">
-        <span class="section-number">01</span>
-        <h2 class="section-title parallax-title" data-i18n="work.title">Things I've Built</h2>
-      </header>
-
-      <!-- Project: fingerWorkout -->
-      <article class="project">
-        <div class="project-header">
-          <h3 class="project-name">fingerWorkout</h3>
-          <p class="project-tech">
-            Vue.js · Express · Socket.io · Redis · MongoDB
-          </p>
-        </div>
-
-        <div class="project-story">
-          <div class="story-block">
-            <span class="story-label" data-i18n="fw.label.problem">The Problem</span>
-            <p data-i18n="fw.problem">
-              Typing practice tools are boring and solo. You grind through
-              exercises alone, with no reason to come back. There's no energy,
-              no stakes.
-            </p>
-          </div>
-
-          <div class="story-block">
-            <span class="story-label" data-i18n="fw.label.thinking">The Thinking</span>
-            <p data-i18n="fw.thinking">
-              What if typing practice felt like a race? Real-time, multiplayer,
-              with live scores updating as you type. Make it competitive and
-              people will actually practice.
-            </p>
-          </div>
-
-          <div class="story-block">
-            <span class="story-label" data-i18n="fw.label.built">What I Built</span>
-            <p data-i18n="fw.built">
-              A real-time multiplayer typing app with live rooms, instant score
-              updates via WebSockets, and dynamic content pulled from the
-              Wikipedia API so you're never typing the same thing twice. Redis
-              handles caching, JWT handles auth.
-            </p>
-          </div>
-
-          <div class="story-block">
-            <span class="story-label" data-i18n="fw.label.tradeoffs">Tradeoffs</span>
-            <p data-i18n="fw.tradeoffs">
-              Chose Redis over persistent storage for session data — speed
-              mattered more than durability here. Used Socket.io instead of raw
-              WebSockets for automatic reconnection and fallback support. Worth
-              the extra bundle size.
-            </p>
-          </div>
-
-          <div class="story-block">
-            <span class="story-label" data-i18n="fw.label.change">What I'd Change</span>
-            <p data-i18n="fw.change">
-              Better error handling on socket disconnects — users sometimes get
-              stuck in ghost rooms. I'd also add persistent leaderboards instead
-              of session-only rankings, and rethink the room cleanup logic.
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <hr class="project-divider" />
-
-      <!-- Project: YouTube Stream Downloader -->
-      <article class="project">
-        <div class="project-header">
-          <h3 class="project-name">YouTube Stream Downloader</h3>
-          <p class="project-tech">Python · pytubefix · FFmpeg · pywebview</p>
-        </div>
-
-        <div class="project-story">
-          <div class="story-block">
-            <span class="story-label" data-i18n="yt.label.problem">The Problem</span>
-            <p data-i18n="yt.problem">
-              Every YouTube downloader I tried was either bloated with ads,
-              sketchy, or gave you low-quality output. I just wanted the best
-              quality without the noise.
-            </p>
-          </div>
-
-          <div class="story-block">
-            <span class="story-label" data-i18n="yt.label.thinking">The Thinking</span>
-            <p data-i18n="yt.thinking">
-              YouTube serves audio and video as separate streams at the highest
-              quality. If I download them separately and merge with FFmpeg, I
-              get the best possible result with a simple pipeline.
-            </p>
-          </div>
-
-          <div class="story-block">
-            <span class="story-label" data-i18n="yt.label.built">What I Built</span>
-            <p data-i18n="yt.built">
-              A lightweight desktop app that downloads the highest quality audio
-              and video streams separately, merges them with FFmpeg, and gives
-              you a clean output. No accounts, no ads, no bloat.
-            </p>
-          </div>
-
-          <div class="story-block">
-            <span class="story-label" data-i18n="yt.label.tradeoffs">Tradeoffs</span>
-            <p data-i18n="yt.tradeoffs">
-              Used pytubefix over the original pytube — more reliable but less
-              documented. Went with a desktop UI (pywebview) instead of a web
-              app because this is a personal tool, not a product. Simplicity
-              won.
-            </p>
-          </div>
-
-          <div class="story-block">
-            <span class="story-label" data-i18n="yt.label.change">What I'd Change</span>
-            <p data-i18n="yt.change">
-              Add batch downloading, a more accurate progress bar (FFmpeg
-              doesn't make this easy), and maybe a queue system for large
-              downloads.
-            </p>
-          </div>
-        </div>
-      </article>
-
-      <hr class="project-divider" />
-
-      <!-- Project: YouTube Auto-Pauser -->
-      <article class="project project--small">
-        <div class="project-header">
-          <h3 class="project-name">YouTube Auto-Pauser</h3>
-          <p class="project-tech">Browser Extension · JavaScript</p>
-        </div>
-        <div class="project-story">
-          <div class="story-block">
-            <span class="story-label" data-i18n="yp.label">Quick Experiment</span>
-            <p data-i18n="yp.text">
-              A browser extension that automatically pauses YouTube videos when
-              you switch tabs. Small, useful, and scratched a personal itch.
-              Built it in an afternoon, then spent another afternoon making it
-              work on Firefox too.
-            </p>
-          </div>
-        </div>
-      </article>
-    </section>
-
-    <!-- ═══════════════════════════════════════ -->
-    <!-- THE LAB -->
-    <!-- ═══════════════════════════════════════ -->
-    <section id="lab" class="section section--lab">
-      <header class="section-header">
         <span class="section-number">02</span>
-        <h2 class="section-title parallax-title" data-i18n="lab.title">The Lab</h2>
-        <p class="section-subtitle" data-i18n="lab.subtitle">
-          Experiments, half-baked ideas, and things I'm poking at.
+        <h2 class="section-title parallax-title" data-i18n="work.title">Featured Projects</h2>
+        <p class="section-subtitle" data-i18n="work.subtitle">
+          Two disciplines, one engineer — product builds, and the quality work
+          that keeps them honest.
         </p>
       </header>
 
-      <div class="lab-grid">
-        <div class="lab-note" style="--rotation: -1.5deg">
-          <span class="lab-note-status lab-note-status--active" data-i18n="lab.status.exploring">exploring</span>
-          <h4 data-i18n="lab.vrt.title">Visual Regression Testing</h4>
-          <p data-i18n="lab.vrt.text">
-            Using Playwright to catch UI drift between deployments. Comparing
-            screenshots pixel-by-pixel is crude but surprisingly effective for
-            catching CSS regressions that humans miss.
-          </p>
-        </div>
+      <div
+        class="project-filter"
+        role="tablist"
+        aria-label="Filter projects by discipline"
+      >
+        <button
+          class="filter-btn active"
+          data-filter="developer"
+          role="tab"
+          aria-selected="true"
+          data-i18n="work.filter.dev"
+        >
+          Developer
+        </button>
+        <button
+          class="filter-btn"
+          data-filter="qa"
+          role="tab"
+          aria-selected="false"
+          data-i18n="work.filter.qa"
+        >
+          QA
+        </button>
+      </div>
 
-        <div class="lab-note" style="--rotation: 0.8deg">
-          <span class="lab-note-status lab-note-status--thinking" data-i18n="lab.status.thinking"
-            >thinking</span
-          >
-          <h4 data-i18n="lab.ws.title">WebSocket Reconnection</h4>
-          <p data-i18n="lab.ws.text">
-            Exponential backoff with jitter? Or just let Socket.io handle it?
-            Digging into what happens when your multiplayer room loses
-            connection mid-race and how to recover gracefully.
-          </p>
-        </div>
+      <div class="project-list">
+        <!-- Project: Cyber Copilot -->
+        <article class="project" data-category="developer">
+          <div class="project-header">
+            <h3 class="project-name">Cyber Copilot</h3>
+            <p class="project-tech">
+              Python · FastAPI · Vue 3 · Pinia · MySQL · OpenSearch · LLM
+              tool-calling
+            </p>
+          </div>
 
-        <div class="lab-note" style="--rotation: -0.5deg">
-          <span class="lab-note-status lab-note-status--reading" data-i18n="lab.status.reading">reading</span>
-          <h4 data-i18n="lab.ca.title">Clean Architecture in Express</h4>
-          <p data-i18n="lab.ca.text">
-            Trying to separate concerns in Node.js backends without making it
-            feel like enterprise Java. The sweet spot between "everything in one
-            file" and "12 abstraction layers" is hard to find.
-          </p>
-        </div>
+          <div class="project-story">
+            <div class="story-block">
+              <span class="story-label" data-i18n="cc.label.problem">The Problem</span>
+              <p data-i18n="cc.problem">
+                SOC analysts drown in Wazuh alerts. Triaging each one means
+                pivoting by hand across alert history, past investigations, and
+                asset records — slow, repetitive, and easy to get wrong under
+                volume.
+              </p>
+            </div>
 
-        <div class="lab-note" style="--rotation: 1.2deg">
-          <span class="lab-note-status lab-note-status--building" data-i18n="lab.status.building"
-            >building</span
-          >
-          <h4 data-i18n="lab.docker.title">Docker for Dev Environments</h4>
-          <p data-i18n="lab.docker.text">
-            Setting up reproducible development environments so "works on my
-            machine" stops being an excuse. Basic Compose files for MongoDB +
-            Redis + Node stacks.
-          </p>
-        </div>
+            <div class="story-block">
+              <span class="story-label" data-i18n="cc.label.thinking">The Thinking</span>
+              <p data-i18n="cc.thinking">
+                Give an autonomous agent the same read-only tools an analyst
+                uses and let it run the triage loop: read the alert, decide what
+                context it needs, call a tool, read the result, repeat — until
+                it reaches a verdict, with every step recorded for a human to
+                audit.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="cc.label.built">The Architecture</span>
+              <p data-i18n="cc.built">
+                A Python/FastAPI backend polls the Wazuh Indexer on an interval;
+                a policy engine decides which alerts open an investigation; each
+                one is handed to an agentic tool-calling loop over MySQL and
+                OpenSearch. The LLM layer is provider-agnostic — any
+                OpenAI-compatible endpoint or a local Ollama model, switched with
+                one env variable. A Vue 3 + Pinia dashboard surfaces verdicts,
+                evidence, and the full action timeline.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="cc.label.tradeoffs">Design Tradeoffs</span>
+              <p data-i18n="cc.tradeoffs">
+                The AI is deliberately walled off from all user-identifying data
+                — every tool query excludes it — so analyst attribution can't
+                bias a verdict. Hard budgets on steps, tool-result size, and
+                total conversation cap cost and stop indecisive loops; any
+                failure still records an ERROR verdict, so nothing hangs at
+                IN_PROGRESS.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="cc.label.change">Technical Debt &amp; Iteration</span>
+              <p data-i18n="cc.change">
+                Next: authentication and a way to cancel a running
+                investigation. After that, extend the tool architecture
+                additively — Suricata, CloudTrail, threat-intel enrichment — as
+                new tool classes rather than a redesign of the loop.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project: fingerWorkout -->
+        <article class="project" data-category="developer">
+          <div class="project-header">
+            <h3 class="project-name">fingerWorkout</h3>
+            <p class="project-tech">
+              Vue.js · Express · Socket.io · Redis · MongoDB
+            </p>
+          </div>
+
+          <div class="project-story">
+            <div class="story-block">
+              <span class="story-label" data-i18n="fw.label.problem">The Problem</span>
+              <p data-i18n="fw.problem">
+                Typing practice tools are boring and solo. You grind through
+                exercises alone, with no reason to come back. There's no energy,
+                no stakes.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="fw.label.thinking">The Thinking</span>
+              <p data-i18n="fw.thinking">
+                What if typing practice felt like a race? Real-time, multiplayer,
+                with live scores updating as you type. Make it competitive and
+                people will actually practice.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="fw.label.built">What I Built</span>
+              <p data-i18n="fw.built">
+                A real-time multiplayer typing app with live rooms, instant score
+                updates via WebSockets, and dynamic content pulled from the
+                Wikipedia API so you're never typing the same thing twice. Redis
+                handles caching, JWT handles auth.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="fw.label.tradeoffs">Tradeoffs</span>
+              <p data-i18n="fw.tradeoffs">
+                Chose Redis over persistent storage for session data — speed
+                mattered more than durability here. Used Socket.io instead of raw
+                WebSockets for automatic reconnection and fallback support. Worth
+                the extra bundle size.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="fw.label.change">What I'd Change</span>
+              <p data-i18n="fw.change">
+                Better error handling on socket disconnects — users sometimes get
+                stuck in ghost rooms. I'd also add persistent leaderboards instead
+                of session-only rankings, and rethink the room cleanup logic.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project: YouTube Stream Downloader -->
+        <article class="project" data-category="developer">
+          <div class="project-header">
+            <h3 class="project-name">YouTube Stream Downloader</h3>
+            <p class="project-tech">Python · pytubefix · FFmpeg · pywebview</p>
+          </div>
+
+          <div class="project-story">
+            <div class="story-block">
+              <span class="story-label" data-i18n="yt.label.problem">The Problem</span>
+              <p data-i18n="yt.problem">
+                Every YouTube downloader I tried was either bloated with ads,
+                sketchy, or gave you low-quality output. I just wanted the best
+                quality without the noise.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="yt.label.thinking">The Thinking</span>
+              <p data-i18n="yt.thinking">
+                YouTube serves audio and video as separate streams at the highest
+                quality. If I download them separately and merge with FFmpeg, I
+                get the best possible result with a simple pipeline.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="yt.label.built">What I Built</span>
+              <p data-i18n="yt.built">
+                A lightweight desktop app that downloads the highest quality audio
+                and video streams separately, merges them with FFmpeg, and gives
+                you a clean output. No accounts, no ads, no bloat.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="yt.label.tradeoffs">Tradeoffs</span>
+              <p data-i18n="yt.tradeoffs">
+                Used pytubefix over the original pytube — more reliable but less
+                documented. Went with a desktop UI (pywebview) instead of a web
+                app because this is a personal tool, not a product. Simplicity
+                won.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="yt.label.change">What I'd Change</span>
+              <p data-i18n="yt.change">
+                Add batch downloading, a more accurate progress bar (FFmpeg
+                doesn't make this easy), and maybe a queue system for large
+                downloads.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project: YouTube Auto-Pauser -->
+        <article class="project project--small" data-category="developer">
+          <div class="project-header">
+            <h3 class="project-name">YouTube Auto-Pauser</h3>
+            <p class="project-tech">Browser Extension · JavaScript</p>
+          </div>
+          <div class="project-story">
+            <div class="story-block">
+              <span class="story-label" data-i18n="yp.label">Quick Experiment</span>
+              <p data-i18n="yp.text">
+                A browser extension that automatically pauses YouTube videos when
+                you switch tabs. Small, useful, and scratched a personal itch.
+                Built it in an afternoon, then spent another afternoon making it
+                work on Firefox too.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project: Vectis — QA -->
+        <article class="project" data-category="qa">
+          <div class="project-header">
+            <h3 class="project-name">
+              Vectis <span class="project-context">— INVOLYS</span>
+            </h3>
+            <p class="project-tech">
+              Manual Testing · Selenium · Regression · Postman · Jira
+            </p>
+          </div>
+
+          <div class="project-story">
+            <div class="story-block">
+              <span class="story-label" data-i18n="vectis.label.product">The Product</span>
+              <p data-i18n="vectis.product">
+                Vectis is INVOLYS's ERP suite — a large, module-heavy business
+                platform where a regression in one module can quietly break
+                workflows in another.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="vectis.label.challenge">Testing Challenge</span>
+              <p data-i18n="vectis.challenge">
+                A broad functional surface, frequent releases, and deep data
+                dependencies between modules — manual regression alone couldn't
+                keep pace with the release cadence.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="vectis.label.did">What I Did</span>
+              <p data-i18n="vectis.did">
+                Ran functional and regression testing for assigned modules:
+                writing and executing test cases, reproducing and documenting
+                defects in Jira, and following them through the defect lifecycle
+                with the development team.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="vectis.label.automation">Automation</span>
+              <p data-i18n="vectis.automation">
+                Contributed to a Selenium regression suite for the highest-risk
+                flows, which reduced repetitive manual regression work and freed
+                time for exploratory testing.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="vectis.label.impact">Impact</span>
+              <p data-i18n="vectis.impact">
+                A faster, more trustworthy regression signal on every release,
+                and earlier defect detection — before changes reached UAT.
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project: Praxis — QA -->
+        <article class="project" data-category="qa">
+          <div class="project-header">
+            <h3 class="project-name">
+              Praxis <span class="project-context">— INVOLYS</span>
+            </h3>
+            <p class="project-tech">
+              Manual Testing · Functional · Regression · API Testing · Jira
+            </p>
+          </div>
+
+          <div class="project-story">
+            <div class="story-block">
+              <span class="story-label" data-i18n="praxis.label.product">The Product</span>
+              <p data-i18n="praxis.product">
+                Praxis is another INVOLYS business application I test alongside
+                Vectis, with its own release stream and user workflows.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="praxis.label.challenge">Testing Challenge</span>
+              <p data-i18n="praxis.challenge">
+                Validating new features and change requests against existing
+                behaviour without a full automated safety net, under tight
+                release windows.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="praxis.label.did">What I Did</span>
+              <p data-i18n="praxis.did">
+                Ran functional testing on new features and change requests,
+                executed regression passes on each build, and validated API
+                behaviour with Postman where the UI didn't tell the whole story.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="praxis.label.approach">Approach</span>
+              <p data-i18n="praxis.approach">
+                Risk-based prioritisation — depth where regression is most likely
+                or most costly — paired with clear, reproducible defect reports
+                to keep the feedback loop with developers short.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="praxis.label.impact">Impact</span>
+              <p data-i18n="praxis.impact">
+                Consistent release validation and fewer defects escaping to
+                production.
+              </p>
+            </div>
+          </div>
+        </article>
       </div>
     </section>
 
@@ -317,7 +503,7 @@
     <section id="approach" class="section section--approach">
       <header class="section-header">
         <span class="section-number">03</span>
-        <h2 class="section-title parallax-title" data-i18n="approach.title">How I Work</h2>
+        <h2 class="section-title parallax-title" data-i18n="approach.title">Technical Philosophy</h2>
       </header>
 
       <div class="approach-grid">
@@ -372,7 +558,7 @@
             <span class="tool-tag">Node.js</span>
             <span class="tool-tag">Express</span>
             <span class="tool-tag">Laravel</span>
-            <span class="tool-tag">Playwright</span>
+            <span class="tool-tag">Selenium</span>
             <span class="tool-tag">MongoDB</span>
             <span class="tool-tag">MySQL</span>
             <span class="tool-tag">Redis</span>
@@ -425,10 +611,10 @@
           <div class="lesson-content">
             <h4 data-i18n="lessons.tests.title">Fast tests that lie</h4>
             <p data-i18n="lessons.tests.text">
-              Built a Playwright test suite that ran in 2 minutes flat. Felt
-              great — until I realized half the tests were flaky and passing by
-              accident. Speed without reliability is just noise. Rewrote them
-              all with proper waits and assertions.
+              Built a Selenium test suite that ran fast and felt great — until I
+              realized many of the tests were flaky and passing by accident.
+              Speed without reliability is just noise. Rewrote them with proper
+              waits and assertions.
             </p>
           </div>
         </article>
@@ -441,16 +627,16 @@
     <section id="personal" class="section section--personal">
       <header class="section-header">
         <span class="section-number">05</span>
-        <h2 class="section-title parallax-title" data-i18n="personal.title">A Bit More</h2>
+        <h2 class="section-title parallax-title" data-i18n="personal.title">Professional Context</h2>
       </header>
 
       <div class="personal-grid">
         <div class="personal-block">
           <h3 data-i18n="personal.tools.title">Tools I love</h3>
           <p data-i18n="personal.tools.text">
-            VS Code with a minimal setup, Linux for everything, Firefox DevTools
-            for debugging, and the terminal for anything that doesn't need a
-            GUI. I like tools that get out of the way.
+            Neovim and tmux in the terminal, VS Code when I want an IDE, Obsidian
+            for notes, and Linux for everything. Firefox DevTools for debugging. I
+            like tools that get out of the way.
           </p>
         </div>
 
@@ -463,31 +649,50 @@
           </p>
         </div>
 
+        <div class="personal-block">
+          <h3 data-i18n="personal.certs.title">Certifications</h3>
+          <p data-i18n="personal.certs.text">
+            Agile with Atlassian Jira · Meta JavaScript Programming · Version Control (Git) · Google Python Professional.
+          </p>
+        </div>
+
         <div class="personal-block personal-block--timeline">
           <h3 data-i18n="personal.path.title">The path so far</h3>
           <div class="timeline">
             <div class="timeline-item">
               <span class="timeline-year">2022</span>
-              <span class="timeline-event" data-i18n="personal.timeline.2022"
-                >Started Digital Development diploma</span
+              <span class="timeline-event" data-i18n="personal.timeline.1"
+                >Started the Digital Development diploma at ISTA</span
               >
             </div>
             <div class="timeline-item">
               <span class="timeline-year">2023</span>
-              <span class="timeline-event" data-i18n="personal.timeline.2023"
-                >First internship — built WordPress sites at Albri Web</span
+              <span class="timeline-event" data-i18n="personal.timeline.2"
+                >Web development internship at Albri Web</span
               >
             </div>
             <div class="timeline-item">
               <span class="timeline-year">2024</span>
-              <span class="timeline-event" data-i18n="personal.timeline.2024"
-                >QA Tester at Involys · Bachelor's in CS</span
+              <span class="timeline-event" data-i18n="personal.timeline.3"
+                >Earned the Digital Development diploma</span
+              >
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2024</span>
+              <span class="timeline-event" data-i18n="personal.timeline.4"
+                >Started working as a Tester at Involys</span
               >
             </div>
             <div class="timeline-item">
               <span class="timeline-year">2025</span>
-              <span class="timeline-event" data-i18n="personal.timeline.2025"
-                >Engineering degree — going deeper</span
+              <span class="timeline-event" data-i18n="personal.timeline.5"
+                >Earned the Bachelor's degree at IGA</span
+              >
+            </div>
+            <div class="timeline-item">
+              <span class="timeline-year">2025</span>
+              <span class="timeline-event" data-i18n="personal.timeline.6"
+                >Studying the Engineering cycle at ISGA</span
               >
             </div>
           </div>

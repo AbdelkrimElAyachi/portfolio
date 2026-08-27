@@ -44,7 +44,7 @@
   // ── Reveal on scroll ───────────────────────────────────────
   const revealTargets = [
     ...document.querySelectorAll('.project'),
-    ...document.querySelectorAll('.lab-note'),
+    ...document.querySelectorAll('.experience-item'),
     ...document.querySelectorAll('.approach-column'),
     ...document.querySelectorAll('.lesson'),
     ...document.querySelectorAll('.personal-block'),
@@ -54,7 +54,7 @@
   revealTargets.forEach((el) => el.classList.add('reveal'));
 
   // Stagger groups
-  document.querySelectorAll('.lab-grid, .tool-tags').forEach((el) => {
+  document.querySelectorAll('.tool-tags').forEach((el) => {
     el.classList.add('reveal-stagger');
     // Also mark as reveal for the observer
     el.classList.add('reveal');
@@ -77,6 +77,32 @@
 
   document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
 
+  // ── Project discipline filter (Developer / QA) ─────────────
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectItems = document.querySelectorAll('.project-list .project');
+
+  if (filterBtns.length && projectItems.length) {
+    const applyFilter = (category, animate) => {
+      projectItems.forEach((item) => {
+        const hidden = item.dataset.category !== category;
+        item.classList.toggle('is-hidden', hidden);
+        // On user switch, reveal immediately — don't wait for a scroll.
+        if (!hidden && animate) item.classList.add('visible');
+      });
+      filterBtns.forEach((btn) => {
+        const active = btn.dataset.filter === category;
+        btn.classList.toggle('active', active);
+        btn.setAttribute('aria-selected', String(active));
+      });
+    };
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => applyFilter(btn.dataset.filter, true));
+    });
+
+    applyFilter('developer', false);
+  }
+
   // ── Subtle parallax on section titles ──────────────────────
   const parallaxTitles = document.querySelectorAll('.parallax-title');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -87,7 +113,6 @@
     window.addEventListener('scroll', () => {
       if (!ticking) {
         requestAnimationFrame(() => {
-          const scrollY = window.scrollY;
           parallaxTitles.forEach((title) => {
             const rect = title.getBoundingClientRect();
             const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
