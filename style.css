@@ -941,3 +941,15 @@ code {
     transform: none !important;
   }
 }
+
+/* Project links (code / live demo) */
+.project-links {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  margin-top: var(--space-xs);
+}
+
+.project-links-sep {
+  color: var(--text-muted);
+  margin: 0 0.5em;
+}

@@ -1,6 +1,7 @@
 /**
  * Portfolio — i18n (EN / FR)
  * Lightweight translation layer using data-i18n attributes.
+ * data-i18n-href swaps a link target per language (e.g. the CV PDF).
  */
 
 (function () {
@@ -19,23 +20,23 @@
       // Landing
       'landing.greeting': "Hi, I'm",
       'landing.tagline': 'I build robust systems for the web and verify them rigorously.',
-      'landing.sub': 'Software Engineer & Quality Enthusiast — Focused on building reliable, real-time applications and scalable architectures.',
+      'landing.sub': 'Functional tester focused on test automation (Playwright, Selenium). I also build my own systems in Python and TypeScript.',
       'landing.cv': 'Download CV',
+      'landing.cvfile': 'AbdelkrimElayachi.pdf',
+
+      // Shared
+      'link.code': 'Code',
 
       // Section: Experience
       'exp.title': 'Experience',
-      'exp.involys.role': 'Tester',
+      'exp.involys.role': 'Functional Tester & Test Automation',
       'exp.involys.company': 'INVOLYS',
-      'exp.involys.period': 'July 2024 – Present',
-      'exp.involys.desc': 'Tested the ERP Vectis module — manual functional and regression testing, plus automated test execution with Selenium. Reported and documented defects in Jira and followed them through the defect lifecycle with the development team.',
-      'exp.albri.role': 'Web Developer Intern',
-      'exp.albri.company': 'ALBRI WEB',
-      'exp.albri.period': 'July 2023 – Sept 2023',
-      'exp.albri.desc': 'Developed responsive themes and integrated custom plugins. Focused on performance optimization, SEO, and cross-browser compatibility to deliver high-quality web experiences.',
+      'exp.involys.period': 'June 2024 – Present',
+      'exp.involys.desc': "Functional testing and test automation on Vectis, an ERP for the Moroccan public sector (budget, procurement, public contracts, accounting, inventory). I built the Stock module's Playwright + TypeScript suite from scratch, write Selenium WebDriver tests for newer modules such as IAM, and keep the legacy Selenium IDE suites stable in CI. Defects, branches and pull requests in Azure DevOps.",
 
       // Section: Work
       'work.title': 'Featured Projects',
-      'work.subtitle': 'Two disciplines, one engineer — product builds, and the quality work that keeps them honest.',
+      'work.subtitle': 'Two disciplines — the systems I build, and the quality work that keeps software honest.',
       'work.filter.dev': 'Developer',
       'work.filter.qa': 'QA',
 
@@ -49,59 +50,45 @@
       'cc.label.tradeoffs': 'Design Tradeoffs',
       'cc.tradeoffs': "The AI is deliberately walled off from all user-identifying data — every tool query excludes it — so analyst attribution can't bias a verdict. Hard budgets on steps, tool-result size, and total conversation cap cost and stop indecisive loops; any failure still records an ERROR verdict, so nothing hangs at IN_PROGRESS.",
       'cc.label.change': 'Technical Debt & Iteration',
-      'cc.change': 'Next: authentication and a way to cancel a running investigation. After that, extend the tool architecture additively — Suricata, CloudTrail, threat-intel enrichment — as new tool classes rather than a redesign of the loop.',
+      'cc.change': 'Token-based authentication is now in place. Next: a way to cancel a running investigation, then extend the tool architecture additively — Suricata, CloudTrail, threat-intel enrichment — as new tool classes rather than a redesign of the loop.',
 
-      // Vectis — QA (INVOLYS)
-      'vectis.label.product': 'The Product',
-      'vectis.product': "Vectis is INVOLYS's ERP suite — a large, module-heavy business platform where a regression in one module can quietly break workflows in another.",
-      'vectis.label.challenge': 'Testing Challenge',
-      'vectis.challenge': "A broad functional surface, frequent releases, and deep data dependencies between modules — manual regression alone couldn't keep pace with the release cadence.",
-      'vectis.label.did': 'What I Did',
-      'vectis.did': 'Ran functional and regression testing for assigned modules: writing and executing test cases, reproducing and documenting defects in Jira, and following them through the defect lifecycle with the development team.',
-      'vectis.label.automation': 'Automation',
-      'vectis.automation': 'Contributed to a Selenium regression suite for the highest-risk flows, which reduced repetitive manual regression work and freed time for exploratory testing.',
-      'vectis.label.impact': 'Impact',
-      'vectis.impact': 'A faster, more trustworthy regression signal on every release, and earlier defect detection — before changes reached UAT.',
+      // MoroccoGeo
+      'mg.context': '— team of 2, ISGA',
+      'mg.link.live': 'Live dashboard',
+      'mg.label.problem': 'The Problem',
+      'mg.problem': 'Drought and water data for Morocco is spread across satellite products and official statistics, in different formats, grids and time steps — hard to compare province by province.',
+      'mg.label.thinking': 'The Thinking',
+      'mg.thinking': 'One warehouse at province level — all 75 provinces, monthly, from 1981 to today — built only from open data, with the same numbers in Power BI and on a public website anyone can open.',
+      'mg.label.built': 'The Architecture',
+      'mg.built': 'SSIS and Python download, clean and load rainfall, drought (SPI), vegetation, dam water surface and crop data (CHIRPS, Open-Meteo, MODIS, JRC/Sentinel-2, FAOSTAT, HCP) into a SQL Server staging database, then a star-schema warehouse. An SSAS Tabular model holds the DAX measures behind the Power BI reports and a monthly PDF bulletin; SQL Server Agent runs the whole chain every month.',
+      'mg.label.quality': 'Data Quality',
+      'mg.quality': "Each SQL step has its own test script. The public dashboard's data files are exported from the warehouse and checked against SQL before they are published to GitHub Pages.",
+      'mg.label.team': 'Context',
+      'mg.team': 'Microsoft BI school project at ISGA (2026–2027), built as a team of two with Othmane El Khassouani.',
 
-      // Praxis — QA (INVOLYS)
-      'praxis.label.product': 'The Product',
-      'praxis.product': 'Praxis is another INVOLYS business application I test alongside Vectis, with its own release stream and user workflows.',
-      'praxis.label.challenge': 'Testing Challenge',
-      'praxis.challenge': 'Validating new features and change requests against existing behaviour without a full automated safety net, under tight release windows.',
-      'praxis.label.did': 'What I Did',
-      'praxis.did': "Ran functional testing on new features and change requests, executed regression passes on each build, and validated API behaviour with Postman where the UI didn't tell the whole story.",
-      'praxis.label.approach': 'Approach',
-      'praxis.approach': 'Risk-based prioritisation — depth where regression is most likely or most costly — paired with clear, reproducible defect reports to keep the feedback loop with developers short.',
-      'praxis.label.impact': 'Impact',
-      'praxis.impact': 'Consistent release validation and fewer defects escaping to production.',
+      // Vectis Stock — Playwright
+      'vs.label.product': 'The Product',
+      'vs.product': 'The Stock module of Vectis, an ERP for the Moroccan public sector. Its modern screens run on Angular/PrimeNG, while older ASP.NET pages still load inside an iframe.',
+      'vs.label.built': 'What I Built',
+      'vs.built': "The module's automated non-regression suite, from scratch, in Playwright and TypeScript with a Page Object Model. About 180 tests cover 10 reference-data screens end to end: create, edit, delete, required fields, duplicates, records still in use, filters, CSV/Excel/PDF export and Excel import. Tests also check that a record created on a new screen shows up on the matching legacy screen.",
+      'vs.label.parallel': 'Built for Parallel Runs',
+      'vs.parallel': 'Login happens once in a setup project and every worker reuses the saved session. Each spec creates and cleans up its own data, so specs are independent and replayable. The full suite runs in about 20 minutes on 3 workers.',
+      'vs.label.reliability': 'Reliability',
+      'vs.reliability': "Assertions on the app's exact toast messages, waits on real UI state instead of fixed delays, and stable selectors. Tests that hit a known defect are marked as expected failures, so a fix shows up right away.",
+      'vs.label.found': 'Defects Found',
+      'vs.found': 'Import validation gaps, exports that ignore filters, and records not synced to the legacy screens — reported in Azure DevOps with reproduction steps.',
 
-      // fingerWorkout
-      'fw.label.problem': 'The Problem',
-      'fw.problem': "Typing practice tools are often static and lack engagement. Solo exercises offer no real-time feedback or competitive pressure to drive improvement.",
-      'fw.label.thinking': 'The Thinking',
-      'fw.thinking': 'Engineered a real-time multiplayer environment to gamify practice. By using WebSockets for live state synchronization, we create a high-stakes, low-latency competitive loop.',
-      'fw.label.built': 'The Architecture',
-      'fw.built': "Built with a Vue.js frontend and Node/Express backend. Integrated Socket.io for bi-directional communication, Redis for session caching, and Wikipedia API for dynamic content generation. JWT ensures secure authentication.",
-      'fw.label.tradeoffs': 'Design Tradeoffs',
-      'fw.tradeoffs': 'Prioritized Redis for volatile session data to ensure sub-millisecond latency. Opted for Socket.io over raw WebSockets to leverage built-in heartbeats and automatic reconnection logic, balancing bundle size for developer velocity.',
-      'fw.label.change': 'Technical Debt & Iteration',
-      'fw.change': "Plan to implement more robust state recovery for socket interruptions and migrate to a distributed Redis pub/sub model to support horizontal scaling across multiple server instances.",
-
-      // YouTube Stream Downloader
-      'yt.label.problem': 'The Challenge',
-      'yt.problem': 'Native high-definition streams on YouTube are served as separate tracks. Standard downloaders often compromise quality or bundle invasive trackers.',
-      'yt.label.thinking': 'The Logic',
-      'yt.thinking': 'Leveraged Python to independently fetch the highest-bitrate video and audio streams. By orchestrating FFmpeg as a processing engine, I can merge them without transcoding loss.',
-      'yt.label.built': 'What I Built',
-      'yt.built': 'A lightweight desktop utility using Python and FFmpeg. Implemented a clean pywebview interface to keep the application footprint minimal while providing professional-grade output.',
-      'yt.label.tradeoffs': 'Tradeoffs',
-      'yt.tradeoffs': 'Switched to pytubefix for better reliability against YouTube signature changes. Chose a desktop wrapper over a web service to eliminate server-side bandwidth costs and protect user privacy.',
-      'yt.label.change': 'Future Roadmap',
-      'yt.change': "Integrating a multi-threaded download queue and implementing a more granular progress indicator by parsing FFmpeg's stderr output in real-time.",
-
-      // YouTube Auto-Pauser
-      'yp.label': 'Optimization',
-      'yp.text': "A browser extension built with vanilla JavaScript. Focuses on resource management by automatically pausing media streams when tab visibility changes, reducing CPU/Memory overhead during multi-tab workflows.",
+      // Vectis — Selenium suites
+      'vsel.label.generations': 'Three Generations of Tests',
+      'vsel.generations': 'Vectis has legacy Selenium IDE suites, originally written by non-technical staff and run headless with selenese-runner; Selenium WebDriver tests for newer modules such as IAM; and Playwright for the newest modules. I work across all three.',
+      'vsel.label.flows': 'Business Flows Covered',
+      'vsel.flows': 'Calls for tender (preparation, publication, bid opening, evaluation, award), public contracts and purchase orders, commitment, payment order and settlement, multi-year budgets and transfers, cash advance funds and approval workflows.',
+      'vsel.label.stability': 'Stabilisation',
+      'vsel.stability': 'Made the legacy scripts reliable enough for CI: explicit synchronisation instead of fixed waits, dynamic data generated with executeScript, locators made robust after UI changes, and workarounds for known bugs linked to their tickets.',
+      'vsel.label.verify': 'Verification',
+      'vsel.verify': 'About 60 verification scripts check the data produced at each step: amounts, statuses, field rules, blocking messages and attachments.',
+      'vsel.label.beyond': 'Beyond the UI',
+      'vsel.beyond': 'Scripts that generate large data sets (products, inventory movements, warehouses, period closing) for performance tests, and SQL checks on Oracle and SQL Server.',
 
       // Section: Approach
       'approach.title': 'Technical Philosophy',
@@ -126,23 +113,22 @@
       'lessons.scope.title': 'Managing Complexity',
       'lessons.scope.text': "Building a large-scale e-learning prototype taught me about 'The Mythical Man-Month' and scope creep. I learned that the most critical engineering skill isn't building—it's knowing how to decompose complex problems into manageable, deliverable milestones.",
       'lessons.tests.title': 'Test Reliability vs. Speed',
-      'lessons.tests.text': 'A fast test suite that yields false positives is worse than no suite at all. I learned to prioritize deterministic test environments and proper synchronization over raw execution speed, ensuring that CI/CD signals are actually trustworthy.',
+      'lessons.tests.text': 'A fast test suite that yields false positives is worse than no suite at all. Stabilising inherited Selenium suites taught me to put deterministic data and proper synchronisation before raw speed, so CI results can actually be trusted.',
 
       // Section: Personal
       'personal.title': 'Professional Context',
       'personal.tools.title': 'Productivity Stack',
       'personal.tools.text': "Neovim and tmux in the terminal, VS Code when I want an IDE, Obsidian for notes, and Linux for everything. I value minimalist tools that give deep visibility into system behavior without unnecessary friction.",
       'personal.focus.title': 'Continuous Learning',
-      'personal.focus.text': "Currently pursuing a Computer Science Engineering degree. Focusing on advanced algorithm design, distributed systems, and architectural patterns to build more resilient software.",
+      'personal.focus.text': 'Pursuing a State Engineering Degree in Computer Science at ISGA (weekend program, expected 2027). Going deeper into architecture patterns and system design.',
       'personal.certs.title': 'Certifications',
-      'personal.certs.text': 'Agile with Atlassian Jira · Programming with JavaScript (Meta) · Version Control (Meta) · Introduction to Python (Google).',
+      'personal.certs.text': 'Meta (Coursera): Version Control · Programming with JavaScript · Introduction to Front-End Development. Google (Coursera): Crash Course on Python · Configuration Management and the Cloud · Introduction to Git and GitHub. Atlassian (Coursera): Agile with Atlassian Jira. Microsoft Office Specialist: Word 2016.',
       'personal.path.title': 'Timeline',
       'personal.timeline.1': 'Started the Digital Development diploma at ISTA',
-      'personal.timeline.2': 'Web development internship at Albri Web',
       'personal.timeline.3': 'Earned the Digital Development diploma',
-      'personal.timeline.4': 'Started working as a Tester at Involys',
+      'personal.timeline.4': 'Started as a Functional Tester at Involys',
       'personal.timeline.5': "Earned the Bachelor's degree at IGA",
-      'personal.timeline.6': 'Studying the Engineering cycle at ISGA',
+      'personal.timeline.6': 'Engineering degree at ISGA (in progress, expected 2027)',
 
       // Footer
       'footer.note': 'Architected with vanilla HTML, CSS, and JavaScript. Performance and simplicity by design.',
@@ -160,23 +146,23 @@
       // Landing
       'landing.greeting': 'Salut, je suis',
       'landing.tagline': 'Je construis des systèmes robustes pour le web et je les vérifie rigoureusement.',
-      'landing.sub': 'Ingénieur Logiciel & Passionné de Qualité — Focus sur la construction d\'applications fiables et d\'architectures scalables.',
+      'landing.sub': 'Testeur fonctionnel orienté automatisation des tests (Playwright, Selenium). Je conçois aussi mes propres systèmes en Python et TypeScript.',
       'landing.cv': 'Télécharger le CV',
+      'landing.cvfile': 'AbdelkrimElayachi-FR.pdf',
+
+      // Shared
+      'link.code': 'Code',
 
       // Section: Experience
       'exp.title': 'Expérience',
-      'exp.involys.role': 'Testeur',
+      'exp.involys.role': 'Testeur fonctionnel et automatisation',
       'exp.involys.company': 'INVOLYS',
-      'exp.involys.period': 'Juillet 2024 – Présent',
-      'exp.involys.desc': 'Test du module ERP Vectis — tests fonctionnels et de régression manuels, ainsi que l\'exécution de tests automatisés avec Selenium. Signalement et documentation des anomalies dans Jira, et suivi du cycle de vie des défauts avec l\'équipe de développement.',
-      'exp.albri.role': 'Stagiaire Développeur Web',
-      'exp.albri.company': 'ALBRI WEB',
-      'exp.albri.period': 'Juillet 2023 – Sept 2023',
-      'exp.albri.desc': 'Développement de thèmes responsives et intégration de plugins personnalisés. Focus sur l\'optimisation des performances, le SEO et la compatibilité multi-navigateurs.',
+      'exp.involys.period': 'Juin 2024 – Présent',
+      'exp.involys.desc': "Tests fonctionnels et automatisation des tests sur Vectis, ERP du secteur public marocain (budget, achats, marchés publics, comptabilité, stock). J'ai créé from scratch la suite Playwright + TypeScript du module Stock, j'écris des tests Selenium WebDriver pour les modules plus récents comme IAM, et je stabilise les suites Selenium IDE historiques pour la CI. Anomalies, branches et Pull Requests sous Azure DevOps.",
 
       // Section: Work
       'work.title': 'Projets Sélectionnés',
-      'work.subtitle': 'Deux disciplines, un seul ingénieur — les produits que je construis, et le travail qualité qui les garde fiables.',
+      'work.subtitle': 'Deux disciplines — les systèmes que je construis, et le travail qualité qui garde les logiciels fiables.',
       'work.filter.dev': 'Développeur',
       'work.filter.qa': 'QA',
 
@@ -190,59 +176,45 @@
       'cc.label.tradeoffs': 'Compromis de Design',
       'cc.tradeoffs': "L'IA est délibérément coupée de toute donnée identifiant les utilisateurs — chaque requête d'outil l'exclut — pour que l'attribution d'un analyste ne biaise pas un verdict. Des budgets stricts sur les étapes, la taille des résultats et la conversation totale limitent le coût et stoppent les boucles indécises ; tout échec enregistre malgré tout un verdict ERROR, donc rien ne reste bloqué en IN_PROGRESS.",
       'cc.label.change': 'Dette Technique & Itération',
-      'cc.change': "Ensuite : l'authentification et un moyen d'annuler une investigation en cours. Puis étendre l'architecture d'outils de façon additive — Suricata, CloudTrail, enrichissement threat-intel — via de nouvelles classes d'outils plutôt qu'une refonte de la boucle.",
+      'cc.change': "L'authentification par token est en place. Ensuite : un moyen d'annuler une investigation en cours, puis étendre l'architecture d'outils de façon additive — Suricata, CloudTrail, enrichissement threat-intel — via de nouvelles classes d'outils plutôt qu'une refonte de la boucle.",
 
-      // Vectis — QA (INVOLYS)
-      'vectis.label.product': 'Le Produit',
-      'vectis.product': "Vectis est la suite ERP d'INVOLYS — une plateforme métier vaste et riche en modules, où une régression dans un module peut discrètement casser les flux d'un autre.",
-      'vectis.label.challenge': 'Défi de Test',
-      'vectis.challenge': "Une large surface fonctionnelle, des livraisons fréquentes et de fortes dépendances de données entre modules — la régression manuelle seule ne pouvait pas suivre le rythme des livraisons.",
-      'vectis.label.did': "Ce que j'ai fait",
-      'vectis.did': "Tests fonctionnels et de régression sur les modules assignés : rédaction et exécution des cas de test, reproduction et documentation des anomalies dans Jira, et suivi du cycle de vie des défauts avec l'équipe de développement.",
-      'vectis.label.automation': 'Automatisation',
-      'vectis.automation': "Participation à une suite de régression Selenium pour les flux les plus à risque, ce qui a réduit le travail de régression manuel répétitif et libéré du temps pour les tests exploratoires.",
-      'vectis.label.impact': 'Impact',
-      'vectis.impact': "Un signal de régression plus rapide et plus fiable à chaque livraison, et une détection des défauts plus précoce — avant que les changements n'atteignent l'UAT.",
+      // MoroccoGeo
+      'mg.context': '— projet en binôme, ISGA',
+      'mg.link.live': 'Site public',
+      'mg.label.problem': 'Le Problème',
+      'mg.problem': "Les données de sécheresse et d'eau au Maroc sont dispersées entre produits satellites et statistiques officielles, dans des formats, grilles et pas de temps différents — difficiles à comparer province par province.",
+      'mg.label.thinking': 'La Réflexion',
+      'mg.thinking': "Un entrepôt au niveau provincial — les 75 provinces, au mois, de 1981 à aujourd'hui — construit uniquement à partir de données ouvertes, avec les mêmes chiffres dans Power BI et sur un site public accessible à tous.",
+      'mg.label.built': "L'Architecture",
+      'mg.built': "SSIS et Python téléchargent, nettoient et chargent pluie, sécheresse (SPI), végétation, surface d'eau des barrages et récoltes (CHIRPS, Open-Meteo, MODIS, JRC/Sentinel-2, FAOSTAT, HCP) dans une base de staging SQL Server, puis un entrepôt en étoile. Un modèle SSAS Tabular porte les mesures DAX des rapports Power BI et d'un bulletin PDF mensuel ; SQL Server Agent exécute toute la chaîne chaque mois.",
+      'mg.label.quality': 'Qualité des Données',
+      'mg.quality': "Chaque étape SQL a son script de test. Les fichiers de données du site public sont exportés de l'entrepôt et contrôlés contre SQL avant d'être publiés sur GitHub Pages.",
+      'mg.label.team': 'Contexte',
+      'mg.team': 'Projet décisionnel Microsoft BI à l\'ISGA (2026–2027), réalisé en binôme avec Othmane El Khassouani.',
 
-      // Praxis — QA (INVOLYS)
-      'praxis.label.product': 'Le Produit',
-      'praxis.product': "Praxis est une autre application métier d'INVOLYS que je teste aux côtés de Vectis, avec son propre flux de livraison et ses propres parcours utilisateurs.",
-      'praxis.label.challenge': 'Défi de Test',
-      'praxis.challenge': "Valider les nouvelles fonctionnalités et les demandes de changement par rapport au comportement existant, sans filet automatisé complet, dans des fenêtres de livraison serrées.",
-      'praxis.label.did': "Ce que j'ai fait",
-      'praxis.did': "Tests fonctionnels sur les nouvelles fonctionnalités et les demandes de changement, passes de régression à chaque build, et validation du comportement des API avec Postman quand l'interface ne disait pas tout.",
-      'praxis.label.approach': 'Approche',
-      'praxis.approach': "Priorisation basée sur le risque — de la profondeur là où la régression est la plus probable ou la plus coûteuse — associée à des rapports d'anomalies clairs et reproductibles pour garder une boucle de retour courte avec les développeurs.",
-      'praxis.label.impact': 'Impact',
-      'praxis.impact': 'Une validation de livraison constante et moins de défauts échappant vers la production.',
+      // Vectis Stock — Playwright
+      'vs.label.product': 'Le Produit',
+      'vs.product': "Le module Stock de Vectis, ERP du secteur public marocain. Ses écrans récents tournent sous Angular/PrimeNG, tandis que d'anciennes pages ASP.NET se chargent encore dans une iframe.",
+      'vs.label.built': "Ce que j'ai construit",
+      'vs.built': "La suite de non-régression automatisée du module, from scratch, en Playwright et TypeScript avec un Page Object Model. Environ 180 tests couvrent 10 écrans de référentiel de bout en bout : création, modification, suppression, champs obligatoires, doublons, enregistrements utilisés, filtres, exports CSV/Excel/PDF et import Excel. Les tests vérifient aussi qu'un enregistrement créé sur un nouvel écran apparaît sur l'écran historique correspondant.",
+      'vs.label.parallel': 'Conçue pour le parallèle',
+      'vs.parallel': "La connexion se fait une fois dans un projet de setup et chaque worker réutilise la session enregistrée. Chaque spec crée et nettoie ses propres données : les specs sont indépendantes et rejouables. La suite complète s'exécute en environ 20 minutes sur 3 workers.",
+      'vs.label.reliability': 'Fiabilité',
+      'vs.reliability': "Assertions sur les messages exacts de l'application (toasts), attentes sur l'état réel de l'interface au lieu de délais fixes, et sélecteurs stables. Les tests qui tombent sur un défaut connu sont marqués en échec attendu, pour qu'une correction se voie immédiatement.",
+      'vs.label.found': 'Anomalies trouvées',
+      'vs.found': "Validation des imports, exports qui ignorent les filtres, enregistrements non synchronisés vers les écrans historiques — déclarés sous Azure DevOps avec étapes de reproduction.",
 
-      // fingerWorkout
-      'fw.label.problem': 'Le Problème',
-      'fw.problem': 'Les outils de dactylographie sont souvent statiques. Les exercices en solo manquent de feedback en temps réel et de pression compétitive pour stimuler l\'amélioration.',
-      'fw.label.thinking': 'La Réflexion',
-      'fw.thinking': 'Conception d\'un environnement multijoueur temps réel pour ludifier l\'apprentissage. Utilisation de WebSockets pour la synchronisation d\'état en direct.',
-      'fw.label.built': 'L\'Architecture',
-      'fw.built': 'Frontend Vue.js et backend Node/Express. Intégration de Socket.io pour la communication bidirectionnelle, Redis pour le cache de session et API Wikipédia pour le contenu dynamique. JWT pour l\'authentification.',
-      'fw.label.tradeoffs': 'Compromis de Design',
-      'fw.tradeoffs': 'Priorité à Redis pour les données volatiles afin de garantir une latence infra-milliseconde. Choix de Socket.io pour la reconnexion automatique intégrée, équilibrant poids et vélocité.',
-      'fw.label.change': 'Dette Technique & Itération',
-      'fw.change': 'Projet d\'implémenter une récupération d\'état plus robuste et de migrer vers un modèle Redis pub/sub distribué pour supporter le scaling horizontal.',
-
-      // YouTube Stream Downloader
-      'yt.label.problem': 'Le Défi',
-      'yt.problem': 'Les flux HD sur YouTube sont servis séparément. Les téléchargeurs standards compromettent souvent la qualité ou incluent des trackers invasifs.',
-      'yt.label.thinking': 'La Logique',
-      'yt.thinking': 'Utilisation de Python pour récupérer indépendamment les flux audio et vidéo. Orchestration de FFmpeg comme moteur de traitement pour fusionner sans perte.',
-      'yt.label.built': 'Ce que j\'ai construit',
-      'yt.built': 'Utilitaire de bureau léger en Python et FFmpeg. Interface pywebview minimaliste offrant un résultat de qualité professionnelle.',
-      'yt.label.tradeoffs': 'Compromis',
-      'yt.tradeoffs': 'Passage à pytubefix pour une meilleure fiabilité. Choix d\'une application de bureau pour éliminer les coûts de bande passante serveur et protéger la vie privée.',
-      'yt.label.change': 'Roadmap Future',
-      'yt.change': 'Intégration d\'une file de téléchargement multi-threadée et indicateur de progression granulaire via le parsing de la sortie FFmpeg.',
-
-      // YouTube Auto-Pauser
-      'yp.label': 'Optimisation',
-      'yp.text': 'Extension multi-navigateur en JS vanilla. Gestion des ressources en mettant en pause les flux média selon la visibilité de l\'onglet, réduisant la charge CPU/Mémoire.',
+      // Vectis — Selenium suites
+      'vsel.label.generations': 'Trois générations de tests',
+      'vsel.generations': "Vectis a des suites Selenium IDE historiques, écrites à l'origine par des profils non techniques et exécutées en headless avec Selenese Runner ; des tests Selenium WebDriver pour les modules plus récents comme IAM ; et Playwright pour les plus récents. Je travaille sur les trois.",
+      'vsel.label.flows': 'Flux métier couverts',
+      'vsel.flows': "Appels d'offres (préparation, publication, ouverture des plis, évaluation, attribution), marchés publics et bons de commande, engagement, ordonnancement et règlement, budgets pluriannuels et virements, régies d'avances et workflows de validation.",
+      'vsel.label.stability': 'Stabilisation',
+      'vsel.stability': "Scripts historiques rendus assez fiables pour la CI : synchronisation explicite au lieu d'attentes fixes, données dynamiques générées avec executeScript, sélecteurs robustes après les évolutions de l'interface, et contournements des bugs connus liés à leurs tickets.",
+      'vsel.label.verify': 'Vérification',
+      'vsel.verify': 'Environ 60 scripts de vérification contrôlent les données produites à chaque étape : montants, statuts, règles de saisie, messages bloquants et pièces jointes.',
+      'vsel.label.beyond': "Au-delà de l'interface",
+      'vsel.beyond': 'Scripts de génération de gros volumes de données (articles, mouvements de stock, magasins, clôture de période) pour les tests de performance, et contrôles SQL sur Oracle et SQL Server.',
 
       // Section: Approach
       'approach.title': 'Philosophie Technique',
@@ -267,23 +239,22 @@
       'lessons.scope.title': 'Gestion de la Complexité',
       'lessons.scope.text': "La construction d'un large prototype m'a appris la gestion du scope. La compétence technique la plus critique n'est pas de construire, mais de savoir décomposer des problèmes complexes.",
       'lessons.tests.title': 'Fiabilité vs Vitesse des Tests',
-      'lessons.tests.text': 'Une suite de tests rapide mais instable est pire que rien. J\'ai appris à prioriser des environnements déterministes pour garantir que les signaux CI/CD soient dignes de confiance.',
+      'lessons.tests.text': "Une suite de tests rapide mais instable est pire que rien. Stabiliser des suites Selenium héritées m'a appris à faire passer des données déterministes et une bonne synchronisation avant la vitesse, pour que les résultats de la CI soient dignes de confiance.",
 
       // Section: Personal
       'personal.title': 'Contexte Professionnel',
       'personal.tools.title': 'Outils de Productivité',
       'personal.tools.text': "Neovim et tmux dans le terminal, VS Code quand je veux un IDE, Obsidian pour les notes, et Linux pour tout le reste. Je valorise les outils minimalistes qui donnent une visibilité profonde sur le système sans friction inutile.",
       'personal.focus.title': 'Apprentissage Continu',
-      'personal.focus.text': "Actuellement en cycle d'ingénieur en informatique. Focus sur les algorithmes avancés, les systèmes distribués et les patterns architecturaux.",
+      'personal.focus.text': "Diplôme d'Ingénieur d'État en Informatique en cours à l'ISGA (cours le week-end, fin prévue 2027). Approfondissement des patterns d'architecture et de la conception de systèmes.",
       'personal.certs.title': 'Certifications',
-      'personal.certs.text': 'Agile avec Atlassian Jira · Programmation JS (Meta) · Version Control (Git) · Introduction à Python (Google).',
+      'personal.certs.text': 'Meta (Coursera) : Version Control · Programming with JavaScript · Introduction to Front-End Development. Google (Coursera) : Crash Course on Python · Configuration Management and the Cloud · Introduction to Git and GitHub. Atlassian (Coursera) : Agile with Atlassian Jira. Microsoft Office Specialist : Word 2016.',
       'personal.path.title': 'Parcours',
       'personal.timeline.1': "Début du diplôme en Développement Digital à l'ISTA",
-      'personal.timeline.2': 'Stage en développement web chez Albri Web',
       'personal.timeline.3': 'Obtention du diplôme en Développement Digital',
-      'personal.timeline.4': 'Débuts comme Testeur chez Involys',
+      'personal.timeline.4': 'Débuts comme Testeur fonctionnel chez Involys',
       'personal.timeline.5': "Obtention de la Licence à l'IGA",
-      'personal.timeline.6': "Cycle d'ingénieur en cours à l'ISGA",
+      'personal.timeline.6': "Diplôme d'ingénieur en cours à l'ISGA (fin prévue 2027)",
 
       // Footer
       'footer.note': 'Architecturé avec HTML, CSS et JS vanilla. Performance et simplicité par design.',
@@ -307,6 +278,14 @@
         } else {
           el.textContent = strings[key];
         }
+      }
+    });
+
+    // Swap per-language link targets (e.g. the CV PDF)
+    document.querySelectorAll('[data-i18n-href]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-href');
+      if (strings[key] !== undefined) {
+        el.setAttribute('href', strings[key]);
       }
     });
 

@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Abdelkrim El Ayachi — Developer &amp; QA Tester</title>
+    <title>Abdelkrim El Ayachi — Functional Tester &amp; Test Automation</title>
     <meta
       name="description"
-      content="I build things for the web and break them on purpose. Developer and QA Tester focused on reliable, real-time web applications."
+      content="Functional tester focused on test automation (Playwright, Selenium) on a Moroccan public-sector ERP. I also build my own systems in Python and TypeScript."
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -77,9 +77,9 @@
           I build robust systems for the web and verify them rigorously.
         </p>
         <p class="landing-sub" data-i18n="landing.sub">
-          Software Engineer & Quality Enthusiast — Focused on building reliable, real-time applications and scalable architectures.
+          Functional tester focused on test automation (Playwright, Selenium). I also build my own systems in Python and TypeScript.
         </p>
-        <a href="AbdelkrimElayachi.pdf" download class="btn-download-cv">
+        <a href="AbdelkrimElayachi.pdf" download data-i18n-href="landing.cvfile" class="btn-download-cv">
           <svg
             width="18"
             height="18"
@@ -115,23 +115,12 @@
       <div class="experience-list">
         <article class="experience-item">
           <div class="experience-header">
-            <h3 class="experience-role" data-i18n="exp.involys.role">Tester</h3>
+            <h3 class="experience-role" data-i18n="exp.involys.role">Functional Tester &amp; Test Automation</h3>
             <span class="experience-company" data-i18n="exp.involys.company">INVOLYS</span>
-            <span class="experience-period" data-i18n="exp.involys.period">July 2024 – Present</span>
+            <span class="experience-period" data-i18n="exp.involys.period">June 2024 – Present</span>
           </div>
           <p class="experience-desc" data-i18n="exp.involys.desc">
-            Tested the ERP Vectis module — manual functional and regression testing, plus automated test execution with Selenium. Reported and documented defects in Jira and followed them through the defect lifecycle with the development team.
-          </p>
-        </article>
-
-        <article class="experience-item">
-          <div class="experience-header">
-            <h3 class="experience-role" data-i18n="exp.albri.role">Web Developer Intern</h3>
-            <span class="experience-company" data-i18n="exp.albri.company">ALBRI WEB</span>
-            <span class="experience-period" data-i18n="exp.albri.period">July 2023 – Sept 2023</span>
-          </div>
-          <p class="experience-desc" data-i18n="exp.albri.desc">
-            Developed responsive themes and integrated custom plugins. Focused on performance optimization, SEO, and cross-browser compatibility to deliver high-quality web experiences.
+            Functional testing and test automation on Vectis, an ERP for the Moroccan public sector (budget, procurement, public contracts, accounting, inventory). I built the Stock module's Playwright + TypeScript suite from scratch, write Selenium WebDriver tests for newer modules such as IAM, and keep the legacy Selenium IDE suites stable in CI. Defects, branches and pull requests in Azure DevOps.
           </p>
         </article>
       </div>
@@ -145,8 +134,8 @@
         <span class="section-number">02</span>
         <h2 class="section-title parallax-title" data-i18n="work.title">Featured Projects</h2>
         <p class="section-subtitle" data-i18n="work.subtitle">
-          Two disciplines, one engineer — product builds, and the quality work
-          that keeps them honest.
+          Two disciplines — the systems I build, and the quality work that
+          keeps software honest.
         </p>
       </header>
 
@@ -183,6 +172,9 @@
             <p class="project-tech">
               Python · FastAPI · Vue 3 · Pinia · MySQL · OpenSearch · LLM
               tool-calling
+            </p>
+            <p class="project-links">
+              <a href="https://github.com/AbdelkrimElAyachi/Cyber-copilot" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
             </p>
           </div>
 
@@ -236,8 +228,8 @@
             <div class="story-block">
               <span class="story-label" data-i18n="cc.label.change">Technical Debt &amp; Iteration</span>
               <p data-i18n="cc.change">
-                Next: authentication and a way to cancel a running
-                investigation. After that, extend the tool architecture
+                Token-based authentication is now in place. Next: a way to cancel
+                a running investigation, then extend the tool architecture
                 additively — Suricata, CloudTrail, threat-intel enrichment — as
                 new tool classes rather than a redesign of the loop.
               </p>
@@ -245,251 +237,194 @@
           </div>
         </article>
 
-        <!-- Project: fingerWorkout -->
+        <!-- Project: MoroccoGeo -->
         <article class="project" data-category="developer">
           <div class="project-header">
-            <h3 class="project-name">fingerWorkout</h3>
+            <h3 class="project-name">
+              MoroccoGeo <span class="project-context" data-i18n="mg.context">— team of 2, ISGA</span>
+            </h3>
             <p class="project-tech">
-              Vue.js · Express · Socket.io · Redis · MongoDB
+              SSIS · SQL Server · SSAS Tabular (DAX) · Power BI · Python · GitHub Pages
+            </p>
+            <p class="project-links">
+              <a href="https://abdelkrimelayachi.github.io/MoroccoGeo/" target="_blank" rel="noopener noreferrer" data-i18n="mg.link.live">Live dashboard</a>
+              <span class="project-links-sep">·</span>
+              <a href="https://github.com/AbdelkrimElAyachi/MoroccoGeo" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
             </p>
           </div>
 
           <div class="project-story">
             <div class="story-block">
-              <span class="story-label" data-i18n="fw.label.problem">The Problem</span>
-              <p data-i18n="fw.problem">
-                Typing practice tools are boring and solo. You grind through
-                exercises alone, with no reason to come back. There's no energy,
-                no stakes.
+              <span class="story-label" data-i18n="mg.label.problem">The Problem</span>
+              <p data-i18n="mg.problem">
+                Drought and water data for Morocco is spread across satellite
+                products and official statistics, in different formats, grids
+                and time steps — hard to compare province by province.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="fw.label.thinking">The Thinking</span>
-              <p data-i18n="fw.thinking">
-                What if typing practice felt like a race? Real-time, multiplayer,
-                with live scores updating as you type. Make it competitive and
-                people will actually practice.
+              <span class="story-label" data-i18n="mg.label.thinking">The Thinking</span>
+              <p data-i18n="mg.thinking">
+                One warehouse at province level — all 75 provinces, monthly,
+                from 1981 to today — built only from open data, with the same
+                numbers in Power BI and on a public website anyone can open.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="fw.label.built">What I Built</span>
-              <p data-i18n="fw.built">
-                A real-time multiplayer typing app with live rooms, instant score
-                updates via WebSockets, and dynamic content pulled from the
-                Wikipedia API so you're never typing the same thing twice. Redis
-                handles caching, JWT handles auth.
+              <span class="story-label" data-i18n="mg.label.built">The Architecture</span>
+              <p data-i18n="mg.built">
+                SSIS and Python download, clean and load rainfall, drought (SPI),
+                vegetation, dam water surface and crop data (CHIRPS, Open-Meteo,
+                MODIS, JRC/Sentinel-2, FAOSTAT, HCP) into a SQL Server staging
+                database, then a star-schema warehouse. An SSAS Tabular model
+                holds the DAX measures behind the Power BI reports and a monthly
+                PDF bulletin; SQL Server Agent runs the whole chain every month.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="fw.label.tradeoffs">Tradeoffs</span>
-              <p data-i18n="fw.tradeoffs">
-                Chose Redis over persistent storage for session data — speed
-                mattered more than durability here. Used Socket.io instead of raw
-                WebSockets for automatic reconnection and fallback support. Worth
-                the extra bundle size.
+              <span class="story-label" data-i18n="mg.label.quality">Data Quality</span>
+              <p data-i18n="mg.quality">
+                Each SQL step has its own test script. The public dashboard's
+                data files are exported from the warehouse and checked against
+                SQL before they are published to GitHub Pages.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="fw.label.change">What I'd Change</span>
-              <p data-i18n="fw.change">
-                Better error handling on socket disconnects — users sometimes get
-                stuck in ghost rooms. I'd also add persistent leaderboards instead
-                of session-only rankings, and rethink the room cleanup logic.
+              <span class="story-label" data-i18n="mg.label.team">Context</span>
+              <p data-i18n="mg.team">
+                Microsoft BI school project at ISGA (2026–2027), built as a team
+                of two with Othmane El Khassouani.
               </p>
             </div>
           </div>
         </article>
 
-        <!-- Project: YouTube Stream Downloader -->
-        <article class="project" data-category="developer">
-          <div class="project-header">
-            <h3 class="project-name">YouTube Stream Downloader</h3>
-            <p class="project-tech">Python · pytubefix · FFmpeg · pywebview</p>
-          </div>
-
-          <div class="project-story">
-            <div class="story-block">
-              <span class="story-label" data-i18n="yt.label.problem">The Problem</span>
-              <p data-i18n="yt.problem">
-                Every YouTube downloader I tried was either bloated with ads,
-                sketchy, or gave you low-quality output. I just wanted the best
-                quality without the noise.
-              </p>
-            </div>
-
-            <div class="story-block">
-              <span class="story-label" data-i18n="yt.label.thinking">The Thinking</span>
-              <p data-i18n="yt.thinking">
-                YouTube serves audio and video as separate streams at the highest
-                quality. If I download them separately and merge with FFmpeg, I
-                get the best possible result with a simple pipeline.
-              </p>
-            </div>
-
-            <div class="story-block">
-              <span class="story-label" data-i18n="yt.label.built">What I Built</span>
-              <p data-i18n="yt.built">
-                A lightweight desktop app that downloads the highest quality audio
-                and video streams separately, merges them with FFmpeg, and gives
-                you a clean output. No accounts, no ads, no bloat.
-              </p>
-            </div>
-
-            <div class="story-block">
-              <span class="story-label" data-i18n="yt.label.tradeoffs">Tradeoffs</span>
-              <p data-i18n="yt.tradeoffs">
-                Used pytubefix over the original pytube — more reliable but less
-                documented. Went with a desktop UI (pywebview) instead of a web
-                app because this is a personal tool, not a product. Simplicity
-                won.
-              </p>
-            </div>
-
-            <div class="story-block">
-              <span class="story-label" data-i18n="yt.label.change">What I'd Change</span>
-              <p data-i18n="yt.change">
-                Add batch downloading, a more accurate progress bar (FFmpeg
-                doesn't make this easy), and maybe a queue system for large
-                downloads.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project: YouTube Auto-Pauser -->
-        <article class="project project--small" data-category="developer">
-          <div class="project-header">
-            <h3 class="project-name">YouTube Auto-Pauser</h3>
-            <p class="project-tech">Browser Extension · JavaScript</p>
-          </div>
-          <div class="project-story">
-            <div class="story-block">
-              <span class="story-label" data-i18n="yp.label">Quick Experiment</span>
-              <p data-i18n="yp.text">
-                A browser extension that automatically pauses YouTube videos when
-                you switch tabs. Small, useful, and scratched a personal itch.
-                Built it in an afternoon, then spent another afternoon making it
-                work on Firefox too.
-              </p>
-            </div>
-          </div>
-        </article>
-
-        <!-- Project: Vectis — QA -->
+        <!-- Project: Vectis Stock — Playwright (QA) -->
         <article class="project" data-category="qa">
           <div class="project-header">
             <h3 class="project-name">
-              Vectis <span class="project-context">— INVOLYS</span>
+              Vectis Stock — Playwright <span class="project-context">— INVOLYS</span>
             </h3>
             <p class="project-tech">
-              Manual Testing · Selenium · Regression · Postman · Jira
+              Playwright · TypeScript · Page Object Model · exceljs · pdf-parse · Azure DevOps
             </p>
           </div>
 
           <div class="project-story">
             <div class="story-block">
-              <span class="story-label" data-i18n="vectis.label.product">The Product</span>
-              <p data-i18n="vectis.product">
-                Vectis is INVOLYS's ERP suite — a large, module-heavy business
-                platform where a regression in one module can quietly break
-                workflows in another.
+              <span class="story-label" data-i18n="vs.label.product">The Product</span>
+              <p data-i18n="vs.product">
+                The Stock module of Vectis, an ERP for the Moroccan public
+                sector. Its modern screens run on Angular/PrimeNG, while older
+                ASP.NET pages still load inside an iframe.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="vectis.label.challenge">Testing Challenge</span>
-              <p data-i18n="vectis.challenge">
-                A broad functional surface, frequent releases, and deep data
-                dependencies between modules — manual regression alone couldn't
-                keep pace with the release cadence.
+              <span class="story-label" data-i18n="vs.label.built">What I Built</span>
+              <p data-i18n="vs.built">
+                The module's automated non-regression suite, from scratch, in
+                Playwright and TypeScript with a Page Object Model. About 180
+                tests cover 10 reference-data screens end to end: create, edit,
+                delete, required fields, duplicates, records still in use,
+                filters, CSV/Excel/PDF export and Excel import. Tests also check
+                that a record created on a new screen shows up on the matching
+                legacy screen.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="vectis.label.did">What I Did</span>
-              <p data-i18n="vectis.did">
-                Ran functional and regression testing for assigned modules:
-                writing and executing test cases, reproducing and documenting
-                defects in Jira, and following them through the defect lifecycle
-                with the development team.
+              <span class="story-label" data-i18n="vs.label.parallel">Built for Parallel Runs</span>
+              <p data-i18n="vs.parallel">
+                Login happens once in a setup project and every worker reuses the
+                saved session. Each spec creates and cleans up its own data, so
+                specs are independent and replayable. The full suite runs in
+                about 20 minutes on 3 workers.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="vectis.label.automation">Automation</span>
-              <p data-i18n="vectis.automation">
-                Contributed to a Selenium regression suite for the highest-risk
-                flows, which reduced repetitive manual regression work and freed
-                time for exploratory testing.
+              <span class="story-label" data-i18n="vs.label.reliability">Reliability</span>
+              <p data-i18n="vs.reliability">
+                Assertions on the app's exact toast messages, waits on real UI
+                state instead of fixed delays, and stable selectors. Tests that
+                hit a known defect are marked as expected failures, so a fix
+                shows up right away.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="vectis.label.impact">Impact</span>
-              <p data-i18n="vectis.impact">
-                A faster, more trustworthy regression signal on every release,
-                and earlier defect detection — before changes reached UAT.
+              <span class="story-label" data-i18n="vs.label.found">Defects Found</span>
+              <p data-i18n="vs.found">
+                Import validation gaps, exports that ignore filters, and records
+                not synced to the legacy screens — reported in Azure DevOps with
+                reproduction steps.
               </p>
             </div>
           </div>
         </article>
 
-        <!-- Project: Praxis — QA -->
+        <!-- Project: Vectis — Selenium suites (QA) -->
         <article class="project" data-category="qa">
           <div class="project-header">
             <h3 class="project-name">
-              Praxis <span class="project-context">— INVOLYS</span>
+              Vectis — Selenium Suites <span class="project-context">— INVOLYS</span>
             </h3>
             <p class="project-tech">
-              Manual Testing · Functional · Regression · API Testing · Jira
+              Selenium WebDriver · Selenium IDE · selenese-runner · SQL (Oracle, SQL Server) · Azure DevOps
             </p>
           </div>
 
           <div class="project-story">
             <div class="story-block">
-              <span class="story-label" data-i18n="praxis.label.product">The Product</span>
-              <p data-i18n="praxis.product">
-                Praxis is another INVOLYS business application I test alongside
-                Vectis, with its own release stream and user workflows.
+              <span class="story-label" data-i18n="vsel.label.generations">Three Generations of Tests</span>
+              <p data-i18n="vsel.generations">
+                Vectis has legacy Selenium IDE suites, originally written by
+                non-technical staff and run headless with selenese-runner;
+                Selenium WebDriver tests for newer modules such as IAM; and
+                Playwright for the newest modules. I work across all three.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="praxis.label.challenge">Testing Challenge</span>
-              <p data-i18n="praxis.challenge">
-                Validating new features and change requests against existing
-                behaviour without a full automated safety net, under tight
-                release windows.
+              <span class="story-label" data-i18n="vsel.label.flows">Business Flows Covered</span>
+              <p data-i18n="vsel.flows">
+                Calls for tender (preparation, publication, bid opening,
+                evaluation, award), public contracts and purchase orders,
+                commitment, payment order and settlement, multi-year budgets and
+                transfers, cash advance funds and approval workflows.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="praxis.label.did">What I Did</span>
-              <p data-i18n="praxis.did">
-                Ran functional testing on new features and change requests,
-                executed regression passes on each build, and validated API
-                behaviour with Postman where the UI didn't tell the whole story.
+              <span class="story-label" data-i18n="vsel.label.stability">Stabilisation</span>
+              <p data-i18n="vsel.stability">
+                Made the legacy scripts reliable enough for CI: explicit
+                synchronisation instead of fixed waits, dynamic data generated
+                with executeScript, locators made robust after UI changes, and
+                workarounds for known bugs linked to their tickets.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="praxis.label.approach">Approach</span>
-              <p data-i18n="praxis.approach">
-                Risk-based prioritisation — depth where regression is most likely
-                or most costly — paired with clear, reproducible defect reports
-                to keep the feedback loop with developers short.
+              <span class="story-label" data-i18n="vsel.label.verify">Verification</span>
+              <p data-i18n="vsel.verify">
+                About 60 verification scripts check the data produced at each
+                step: amounts, statuses, field rules, blocking messages and
+                attachments.
               </p>
             </div>
 
             <div class="story-block">
-              <span class="story-label" data-i18n="praxis.label.impact">Impact</span>
-              <p data-i18n="praxis.impact">
-                Consistent release validation and fewer defects escaping to
-                production.
+              <span class="story-label" data-i18n="vsel.label.beyond">Beyond the UI</span>
+              <p data-i18n="vsel.beyond">
+                Scripts that generate large data sets (products, inventory
+                movements, warehouses, period closing) for performance tests,
+                and SQL checks on Oracle and SQL Server.
               </p>
             </div>
           </div>
@@ -553,18 +488,20 @@
         <div class="approach-column approach-column--full">
           <h3 class="approach-heading" data-i18n="approach.tools">Current tools</h3>
           <div class="tool-tags">
-            <span class="tool-tag">JavaScript</span>
+            <span class="tool-tag">Playwright</span>
+            <span class="tool-tag">TypeScript</span>
+            <span class="tool-tag">Selenium</span>
+            <span class="tool-tag">Python</span>
+            <span class="tool-tag">FastAPI</span>
             <span class="tool-tag">Vue.js</span>
             <span class="tool-tag">Node.js</span>
-            <span class="tool-tag">Express</span>
-            <span class="tool-tag">Laravel</span>
-            <span class="tool-tag">Selenium</span>
-            <span class="tool-tag">MongoDB</span>
-            <span class="tool-tag">MySQL</span>
-            <span class="tool-tag">Redis</span>
+            <span class="tool-tag">SQL Server</span>
+            <span class="tool-tag">Oracle</span>
+            <span class="tool-tag">Power BI</span>
+            <span class="tool-tag">Azure DevOps</span>
             <span class="tool-tag">Git</span>
-            <span class="tool-tag">Linux</span>
             <span class="tool-tag">Docker</span>
+            <span class="tool-tag">Linux</span>
           </div>
         </div>
       </div>
@@ -611,10 +548,10 @@
           <div class="lesson-content">
             <h4 data-i18n="lessons.tests.title">Fast tests that lie</h4>
             <p data-i18n="lessons.tests.text">
-              Built a Selenium test suite that ran fast and felt great — until I
-              realized many of the tests were flaky and passing by accident.
-              Speed without reliability is just noise. Rewrote them with proper
-              waits and assertions.
+              A fast test suite that yields false positives is worse than no
+              suite at all. Stabilising inherited Selenium suites taught me to
+              put deterministic data and proper synchronisation before raw
+              speed, so CI results can actually be trusted.
             </p>
           </div>
         </article>
@@ -643,16 +580,16 @@
         <div class="personal-block">
           <h3 data-i18n="personal.focus.title">Current focus</h3>
           <p data-i18n="personal.focus.text">
-            Pursuing an engineering degree in Computer Science. Going deeper
-            into architecture patterns, system design, and figuring out how to
-            write code that future-me won't hate.
+            Pursuing a State Engineering Degree in Computer Science at ISGA
+            (weekend program, expected 2027). Going deeper into architecture
+            patterns and system design.
           </p>
         </div>
 
         <div class="personal-block">
           <h3 data-i18n="personal.certs.title">Certifications</h3>
           <p data-i18n="personal.certs.text">
-            Agile with Atlassian Jira · Meta JavaScript Programming · Version Control (Git) · Google Python Professional.
+            Meta (Coursera): Version Control · Programming with JavaScript · Introduction to Front-End Development. Google (Coursera): Crash Course on Python · Configuration Management and the Cloud · Introduction to Git and GitHub. Atlassian (Coursera): Agile with Atlassian Jira. Microsoft Office Specialist: Word 2016.
           </p>
         </div>
 
@@ -666,12 +603,6 @@
               >
             </div>
             <div class="timeline-item">
-              <span class="timeline-year">2023</span>
-              <span class="timeline-event" data-i18n="personal.timeline.2"
-                >Web development internship at Albri Web</span
-              >
-            </div>
-            <div class="timeline-item">
               <span class="timeline-year">2024</span>
               <span class="timeline-event" data-i18n="personal.timeline.3"
                 >Earned the Digital Development diploma</span
@@ -680,7 +611,7 @@
             <div class="timeline-item">
               <span class="timeline-year">2024</span>
               <span class="timeline-event" data-i18n="personal.timeline.4"
-                >Started working as a Tester at Involys</span
+                >Started as a Functional Tester at Involys</span
               >
             </div>
             <div class="timeline-item">
@@ -692,7 +623,7 @@
             <div class="timeline-item">
               <span class="timeline-year">2025</span>
               <span class="timeline-event" data-i18n="personal.timeline.6"
-                >Studying the Engineering cycle at ISGA</span
+                >Engineering degree at ISGA (in progress, expected 2027)</span
               >
             </div>
           </div>
