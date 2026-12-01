@@ -95,8 +95,9 @@
             <polyline points="7 10 12 15 17 10" />
             <line x1="12" y1="15" x2="12" y2="3" />
           </svg>
-          <span data-i18n="landing.cv">Download CV</span>
+          <span data-i18n="landing.cv">Download CV (English)</span>
         </a>
+        <a href="AbdelkrimElayachi-FR.pdf" download data-i18n-href="landing.cvaltfile" class="cv-alt" data-i18n="landing.cvalt">Also available in French</a>
       </div>
       <div class="scroll-hint" aria-hidden="true">
         <span class="scroll-hint-line"></span>
@@ -513,46 +514,52 @@
     <section id="lessons" class="section section--lessons">
       <header class="section-header">
         <span class="section-number">04</span>
-        <h2 class="section-title parallax-title" data-i18n="lessons.title">Lessons I Paid For</h2>
+        <h2 class="section-title parallax-title" data-i18n="lessons.title">Lessons From Real Projects</h2>
       </header>
 
       <div class="lessons-list">
         <article class="lesson">
-          <span class="lesson-icon">×</span>
+          <span class="lesson-icon">01</span>
           <div class="lesson-content">
-            <h4 data-i18n="lessons.deleted.title">The day I deleted a project folder</h4>
-            <p data-i18n="lessons.deleted.text">
-              Accidentally wiped a project directory that had a
-              <code>.git</code> repo — and no remote. Lost days of work. Now I
-              push early and often, even on throwaway experiments. Backups
-              aren't paranoia, they're professionalism.
-            </p>
+            <span class="lesson-context" data-i18n="lessons.l1.context">Playwright · Vectis Stock</span>
+            <h4 data-i18n="lessons.l1.title">Parallelism is a data-design problem, not a runner setting</h4>
+            <p data-i18n="lessons.l1.text">Turning on 3 workers is one line of config. Making it safe is the real work: every worker hits the same backend, so a duplicate-check test using a fixed name passes alone and fails in parallel, and a &quot;record still in use&quot; test breaks if another spec deletes its record. Each spec in the Stock suite owns its data (unique per run, created and cleaned up by the spec itself) and the login state is built once and shared read-only. That ownership model, not the worker count, is what keeps about 180 tests at about 20 minutes and replayable in any order.</p>
           </div>
         </article>
 
         <article class="lesson">
-          <span class="lesson-icon">×</span>
+          <span class="lesson-icon">02</span>
           <div class="lesson-content">
-            <h4 data-i18n="lessons.scope.title">Scope is the real enemy</h4>
-            <p data-i18n="lessons.scope.text">
-              Spent weeks building an e-learning platform prototype — real-time
-              classrooms, video streaming, the works. It was too much for one
-              person. Learned that the hardest skill isn't building; it's
-              deciding what not to build.
-            </p>
+            <span class="lesson-context" data-i18n="lessons.l2.context">Playwright · defect tracking</span>
+            <h4 data-i18n="lessons.l2.title">An expected failure is a tripwire; a skip is a blind spot</h4>
+            <p data-i18n="lessons.l2.text">Skipping a test that hits a known bug hides two things: whether the bug is still there, and any new regression on the same path. Marking it as an expected failure, linked to its ticket, keeps the test running and asserting that the bug exists. When a developer fixes it, the test unexpectedly passes and the run flags it, so the annotation gets removed and the fix is confirmed. The list of expected failures becomes a living inventory of open defects that the suite verifies on every run.</p>
           </div>
         </article>
 
         <article class="lesson">
-          <span class="lesson-icon">×</span>
+          <span class="lesson-icon">03</span>
           <div class="lesson-content">
-            <h4 data-i18n="lessons.tests.title">Fast tests that lie</h4>
-            <p data-i18n="lessons.tests.text">
-              A fast test suite that yields false positives is worse than no
-              suite at all. Stabilising inherited Selenium suites taught me to
-              put deterministic data and proper synchronisation before raw
-              speed, so CI results can actually be trusted.
-            </p>
+            <span class="lesson-context" data-i18n="lessons.l3.context">Selenium IDE · inherited suites</span>
+            <h4 data-i18n="lessons.l3.title">Stabilising legacy tests is triage, not a rewrite</h4>
+            <p data-i18n="lessons.l3.text">The old Selenium IDE suites were written by non-technical staff, and rewriting them all was never an option. Each red run gets classified first: timing (replaced fixed waits with explicit synchronisation), data (values generated at run time with executeScript), locator drift after a UI change, or a real product bug. Only the last one is a product finding; the other three are test debt, and known-bug workarounds are linked to their tickets so they can be removed later. Making every script runnable alone or in the suite removed the hidden ordering that made failures impossible to reproduce.</p>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <span class="lesson-icon">04</span>
+          <div class="lesson-content">
+            <span class="lesson-context" data-i18n="lessons.l4.context">Cyber Copilot · AI agents</span>
+            <h4 data-i18n="lessons.l4.title">Design an agent like a distributed job: bounded, observable, always terminating</h4>
+            <p data-i18n="lessons.l4.text">An LLM tool-calling loop fails in ways normal code does not: it can loop, ask for huge results, or stop mid-way. Cyber Copilot treats each investigation as a state machine with hard budgets on steps, tool-result size and conversation length; any error ends in an explicit ERROR verdict, so nothing is left in IN_PROGRESS. Every tool call and piece of evidence is stored, which makes a wrong verdict debuggable after the fact. Privacy is enforced the same way: the tools never return user-identifying data, because a rule in a prompt is a request, while a missing column is a guarantee.</p>
+          </div>
+        </article>
+
+        <article class="lesson">
+          <span class="lesson-icon">05</span>
+          <div class="lesson-content">
+            <span class="lesson-context" data-i18n="lessons.l5.context">MoroccoGeo · data quality</span>
+            <h4 data-i18n="lessons.l5.title">When one number lives in four layers, reconcile every boundary</h4>
+            <p data-i18n="lessons.l5.text">The same drought figure exists in SQL, in an SSAS DAX measure, in Power BI and in the public website&#x27;s data files, and each layer can drift silently: a filter context in DAX, a rounding in an export. So the checks sit at the boundaries, not at the end: SQL test scripts for each load step, a 13-check script reconciling the SSAS model against SQL, and an export check that the web data matches the warehouse before anything is published. A dashboard is only as trustworthy as the weakest hand-off behind it.</p>
           </div>
         </article>
       </div>
@@ -588,9 +595,17 @@
 
         <div class="personal-block">
           <h3 data-i18n="personal.certs.title">Certifications</h3>
-          <p data-i18n="personal.certs.text">
-            Meta (Coursera): Version Control · Programming with JavaScript · Introduction to Front-End Development. Google (Coursera): Crash Course on Python · Configuration Management and the Cloud · Introduction to Git and GitHub. Atlassian (Coursera): Agile with Atlassian Jira. Microsoft Office Specialist: Word 2016.
-          </p>
+          <ul class="cert-list">
+            <li><a href="https://www.coursera.org/account/accomplishments/verify/57FT1FJI9VOD" target="_blank" rel="noopener noreferrer">Version Control</a><span class="cert-issuer">Meta · 2025</span></li>
+            <li><a href="https://www.coursera.org/account/accomplishments/verify/C24S4Z73L4OA" target="_blank" rel="noopener noreferrer">Programming with JavaScript</a><span class="cert-issuer">Meta · 2025</span></li>
+            <li><a href="https://www.coursera.org/account/accomplishments/verify/83DS7F4YEDFX" target="_blank" rel="noopener noreferrer">Introduction to Front-End Development</a><span class="cert-issuer">Meta · 2025</span></li>
+            <li><a href="https://www.coursera.org/account/accomplishments/verify/8NPDCXFXA8GN" target="_blank" rel="noopener noreferrer">Agile with Atlassian Jira</a><span class="cert-issuer">Atlassian · 2024</span></li>
+            <li><a href="https://www.coursera.org/account/accomplishments/verify/NKX3PN55V4WU" target="_blank" rel="noopener noreferrer">Crash Course on Python</a><span class="cert-issuer">Google · 2024</span></li>
+            <li><a href="https://www.coursera.org/account/accomplishments/verify/FT8Z3YXRPZ3C" target="_blank" rel="noopener noreferrer">Configuration Management and the Cloud</a><span class="cert-issuer">Google · 2023</span></li>
+            <li><a href="https://www.coursera.org/account/accomplishments/verify/9VZKC2VTTR6F" target="_blank" rel="noopener noreferrer">Introduction to Git and GitHub</a><span class="cert-issuer">Google · 2023</span></li>
+            <li><a href="https://www.credly.com/badges/22bc2851-b1dc-4473-a145-928fbc5d7b7c" target="_blank" rel="noopener noreferrer">Microsoft Office Specialist: Word 2016</a><span class="cert-issuer">Microsoft · Credly</span></li>
+          </ul>
+          <p class="cert-note" data-i18n="personal.certs.note">Each title opens its verification page on Coursera or Credly.</p>
         </div>
 
         <div class="personal-block personal-block--timeline">
