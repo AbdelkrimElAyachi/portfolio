@@ -21,8 +21,10 @@
       'landing.greeting': "Hi, I'm",
       'landing.tagline': 'I build robust systems for the web and verify them rigorously.',
       'landing.sub': 'Functional tester focused on test automation (Playwright, Selenium). I also build my own systems in Python and TypeScript.',
-      'landing.cv': 'Download CV',
+      'landing.cv': "Download CV (English)",
       'landing.cvfile': 'AbdelkrimElayachi.pdf',
+      'landing.cvaltfile': "AbdelkrimElayachi-FR.pdf",
+      'landing.cvalt': "Also available in French",
 
       // Shared
       'link.code': 'Code',
@@ -107,13 +109,22 @@
       'approach.tools': 'Technology Stack',
 
       // Section: Lessons
-      'lessons.title': 'Lessons in Engineering',
-      'lessons.deleted.title': 'State Recovery & Version Control',
-      'lessons.deleted.text': "Early in my journey, I learned the hard way that 'local' is a single point of failure. After losing work due to a lack of remotes, I adopted a strict 'push-early, push-often' workflow. Backups and git remotes are not optional; they are fundamental to professional reliability.",
-      'lessons.scope.title': 'Managing Complexity',
-      'lessons.scope.text': "Building a large-scale e-learning prototype taught me about 'The Mythical Man-Month' and scope creep. I learned that the most critical engineering skill isn't building—it's knowing how to decompose complex problems into manageable, deliverable milestones.",
-      'lessons.tests.title': 'Test Reliability vs. Speed',
-      'lessons.tests.text': 'A fast test suite that yields false positives is worse than no suite at all. Stabilising inherited Selenium suites taught me to put deterministic data and proper synchronisation before raw speed, so CI results can actually be trusted.',
+      'lessons.title': "Lessons From Real Projects",
+      'lessons.l1.context': "Playwright · Vectis Stock",
+      'lessons.l1.title': "Parallelism is a data-design problem, not a runner setting",
+      'lessons.l1.text': "Turning on 3 workers is one line of config. Making it safe is the real work: every worker hits the same backend, so a duplicate-check test using a fixed name passes alone and fails in parallel, and a \"record still in use\" test breaks if another spec deletes its record. Each spec in the Stock suite owns its data (unique per run, created and cleaned up by the spec itself) and the login state is built once and shared read-only. That ownership model, not the worker count, is what keeps about 180 tests at about 20 minutes and replayable in any order.",
+      'lessons.l2.context': "Playwright · defect tracking",
+      'lessons.l2.title': "An expected failure is a tripwire; a skip is a blind spot",
+      'lessons.l2.text': "Skipping a test that hits a known bug hides two things: whether the bug is still there, and any new regression on the same path. Marking it as an expected failure, linked to its ticket, keeps the test running and asserting that the bug exists. When a developer fixes it, the test unexpectedly passes and the run flags it, so the annotation gets removed and the fix is confirmed. The list of expected failures becomes a living inventory of open defects that the suite verifies on every run.",
+      'lessons.l3.context': "Selenium IDE · inherited suites",
+      'lessons.l3.title': "Stabilising legacy tests is triage, not a rewrite",
+      'lessons.l3.text': "The old Selenium IDE suites were written by non-technical staff, and rewriting them all was never an option. Each red run gets classified first: timing (replaced fixed waits with explicit synchronisation), data (values generated at run time with executeScript), locator drift after a UI change, or a real product bug. Only the last one is a product finding; the other three are test debt, and known-bug workarounds are linked to their tickets so they can be removed later. Making every script runnable alone or in the suite removed the hidden ordering that made failures impossible to reproduce.",
+      'lessons.l4.context': "Cyber Copilot · AI agents",
+      'lessons.l4.title': "Design an agent like a distributed job: bounded, observable, always terminating",
+      'lessons.l4.text': "An LLM tool-calling loop fails in ways normal code does not: it can loop, ask for huge results, or stop mid-way. Cyber Copilot treats each investigation as a state machine with hard budgets on steps, tool-result size and conversation length; any error ends in an explicit ERROR verdict, so nothing is left in IN_PROGRESS. Every tool call and piece of evidence is stored, which makes a wrong verdict debuggable after the fact. Privacy is enforced the same way: the tools never return user-identifying data, because a rule in a prompt is a request, while a missing column is a guarantee.",
+      'lessons.l5.context': "MoroccoGeo · data quality",
+      'lessons.l5.title': "When one number lives in four layers, reconcile every boundary",
+      'lessons.l5.text': "The same drought figure exists in SQL, in an SSAS DAX measure, in Power BI and in the public website's data files, and each layer can drift silently: a filter context in DAX, a rounding in an export. So the checks sit at the boundaries, not at the end: SQL test scripts for each load step, a 13-check script reconciling the SSAS model against SQL, and an export check that the web data matches the warehouse before anything is published. A dashboard is only as trustworthy as the weakest hand-off behind it.",
 
       // Section: Personal
       'personal.title': 'Professional Context',
@@ -122,7 +133,7 @@
       'personal.focus.title': 'Continuous Learning',
       'personal.focus.text': 'Pursuing a State Engineering Degree in Computer Science at ISGA (weekend program, expected 2027). Going deeper into architecture patterns and system design.',
       'personal.certs.title': 'Certifications',
-      'personal.certs.text': 'Meta (Coursera): Version Control · Programming with JavaScript · Introduction to Front-End Development. Google (Coursera): Crash Course on Python · Configuration Management and the Cloud · Introduction to Git and GitHub. Atlassian (Coursera): Agile with Atlassian Jira. Microsoft Office Specialist: Word 2016.',
+      'personal.certs.note': "Each title opens its verification page on Coursera or Credly.",
       'personal.path.title': 'Timeline',
       'personal.timeline.1': 'Started the Digital Development diploma at ISTA',
       'personal.timeline.3': 'Earned the Digital Development diploma',
@@ -147,8 +158,10 @@
       'landing.greeting': 'Salut, je suis',
       'landing.tagline': 'Je construis des systèmes robustes pour le web et je les vérifie rigoureusement.',
       'landing.sub': 'Testeur fonctionnel orienté automatisation des tests (Playwright, Selenium). Je conçois aussi mes propres systèmes en Python et TypeScript.',
-      'landing.cv': 'Télécharger le CV',
+      'landing.cv': "Télécharger le CV (français)",
       'landing.cvfile': 'AbdelkrimElayachi-FR.pdf',
+      'landing.cvaltfile': "AbdelkrimElayachi.pdf",
+      'landing.cvalt': "Aussi disponible en anglais",
 
       // Shared
       'link.code': 'Code',
@@ -233,13 +246,22 @@
       'approach.tools': 'Stack Technique',
 
       // Section: Lessons
-      'lessons.title': 'Leçons d\'Ingénierie',
-      'lessons.deleted.title': 'Récupération d\'État & Git',
-      'lessons.deleted.text': "J'ai appris que le 'local' est un point de défaillance unique. Depuis, j'adopte un workflow strict de push fréquent. Les backups et remotes sont fondamentaux pour la fiabilité professionnelle.",
-      'lessons.scope.title': 'Gestion de la Complexité',
-      'lessons.scope.text': "La construction d'un large prototype m'a appris la gestion du scope. La compétence technique la plus critique n'est pas de construire, mais de savoir décomposer des problèmes complexes.",
-      'lessons.tests.title': 'Fiabilité vs Vitesse des Tests',
-      'lessons.tests.text': "Une suite de tests rapide mais instable est pire que rien. Stabiliser des suites Selenium héritées m'a appris à faire passer des données déterministes et une bonne synchronisation avant la vitesse, pour que les résultats de la CI soient dignes de confiance.",
+      'lessons.title': "Leçons tirées de mes projets",
+      'lessons.l1.context': "Playwright · Vectis Stock",
+      'lessons.l1.title': "Le parallélisme est un problème de données, pas un réglage du runner",
+      'lessons.l1.text': "Activer 3 workers tient en une ligne de configuration. Le rendre sûr est le vrai travail : tous les workers frappent le même backend, donc un test de doublon avec un nom fixe passe seul et échoue en parallèle, et un test « enregistrement utilisé » casse si une autre spec supprime sa donnée. Chaque spec de la suite Stock possède ses données (uniques par exécution, créées et nettoyées par la spec elle-même) et la session est construite une fois puis partagée en lecture seule. C'est ce modèle de propriété des données, pas le nombre de workers, qui garde environ 180 tests à 20 minutes, rejouables dans n'importe quel ordre.",
+      'lessons.l2.context': "Playwright · suivi des anomalies",
+      'lessons.l2.title': "Un échec attendu est un détecteur ; un test ignoré est un angle mort",
+      'lessons.l2.text': "Ignorer un test qui tombe sur un bug connu cache deux choses : si le bug existe encore, et toute nouvelle régression sur le même parcours. Le marquer en échec attendu, lié à son ticket, garde le test actif et vérifie que le bug est toujours là. Quand un développeur le corrige, le test passe de façon inattendue et l'exécution le signale : on retire l'annotation et la correction est confirmée. La liste des échecs attendus devient un inventaire vivant des anomalies ouvertes, vérifié à chaque exécution.",
+      'lessons.l3.context': "Selenium IDE · suites héritées",
+      'lessons.l3.title': "Stabiliser des tests hérités, c'est du triage, pas une réécriture",
+      'lessons.l3.text': "Les anciennes suites Selenium IDE ont été écrites par des profils non techniques, et tout réécrire n'a jamais été une option. Chaque exécution en échec est d'abord classée : timing (attentes fixes remplacées par une synchronisation explicite), données (valeurs générées à l'exécution avec executeScript), sélecteurs cassés après une évolution de l'interface, ou vrai bug produit. Seul le dernier est un constat sur le produit ; les trois autres sont de la dette de test, et les contournements de bugs connus sont liés à leurs tickets pour pouvoir être retirés. Rendre chaque script exécutable seul ou dans la suite a supprimé l'ordre caché qui rendait les échecs impossibles à reproduire.",
+      'lessons.l4.context': "Cyber Copilot · agents IA",
+      'lessons.l4.title': "Concevoir un agent comme un job distribué : borné, observable, qui se termine toujours",
+      'lessons.l4.text': "Une boucle d'appels d'outils pilotée par un LLM échoue autrement que du code classique : elle peut tourner en rond, demander des résultats énormes ou s'arrêter en cours de route. Cyber Copilot traite chaque investigation comme une machine à états avec des budgets stricts d'étapes, de taille des résultats et de longueur de conversation ; toute erreur aboutit à un verdict ERROR explicite, donc rien ne reste en IN_PROGRESS. Chaque appel d'outil et chaque preuve sont enregistrés, ce qui rend un mauvais verdict analysable après coup. La confidentialité suit la même logique : les outils ne renvoient jamais de données identifiantes, car une règle dans un prompt est une demande, alors qu'une colonne absente est une garantie.",
+      'lessons.l5.context': "MoroccoGeo · qualité des données",
+      'lessons.l5.title': "Quand un chiffre vit dans quatre couches, réconcilier chaque frontière",
+      'lessons.l5.text': "Le même chiffre de sécheresse existe dans SQL, dans une mesure DAX SSAS, dans Power BI et dans les fichiers du site public, et chaque couche peut dériver sans bruit : un contexte de filtre en DAX, un arrondi dans un export. Les contrôles sont donc aux frontières, pas à la fin : des scripts de test SQL pour chaque étape de chargement, un script de 13 contrôles qui réconcilie le modèle SSAS avec SQL, et une vérification que les données du site correspondent à l'entrepôt avant toute publication. Un tableau de bord ne vaut que par le maillon le plus faible derrière lui.",
 
       // Section: Personal
       'personal.title': 'Contexte Professionnel',
@@ -248,7 +270,7 @@
       'personal.focus.title': 'Apprentissage Continu',
       'personal.focus.text': "Diplôme d'Ingénieur d'État en Informatique en cours à l'ISGA (cours le week-end, fin prévue 2027). Approfondissement des patterns d'architecture et de la conception de systèmes.",
       'personal.certs.title': 'Certifications',
-      'personal.certs.text': 'Meta (Coursera) : Version Control · Programming with JavaScript · Introduction to Front-End Development. Google (Coursera) : Crash Course on Python · Configuration Management and the Cloud · Introduction to Git and GitHub. Atlassian (Coursera) : Agile with Atlassian Jira. Microsoft Office Specialist : Word 2016.',
+      'personal.certs.note': "Chaque titre ouvre sa page de vérification sur Coursera ou Credly.",
       'personal.path.title': 'Parcours',
       'personal.timeline.1': "Début du diplôme en Développement Digital à l'ISTA",
       'personal.timeline.3': 'Obtention du diplôme en Développement Digital',
@@ -263,7 +285,6 @@
 
   // Elements with innerHTML (contain <code> tags)
   const htmlKeys = new Set([
-    'lessons.deleted.text',
   ]);
 
   function setLanguage(lang) {
