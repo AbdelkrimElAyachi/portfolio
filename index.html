@@ -121,7 +121,7 @@
             <span class="experience-period" data-i18n="exp.involys.period">June 2024 – Present</span>
           </div>
           <p class="experience-desc" data-i18n="exp.involys.desc">
-            Functional testing and test automation on Vectis, an ERP for the Moroccan public sector (budget, procurement, public contracts, accounting, inventory). I built the Stock module's Playwright + TypeScript suite from scratch, write Selenium WebDriver tests for newer modules such as IAM, and keep the legacy Selenium IDE suites stable in CI. Defects, branches and pull requests in Azure DevOps.
+            Functional testing and test automation across Involys's ERP products for the Moroccan public sector. On the new version of Vectis (clients include CNSS, CIH Bank and Banque Centrale Populaire) I built the regression suite for the modernised modules and helped with data migration scripts and performance testing; for the new Stock modules I built the Playwright + TypeScript suite from scratch; on IAM I handled manual testing and bug tracking, then built its automated suite from scratch. I also support the Dyam project for Dyar Al Madina with manual and automated testing, and stabilised the older Vectis and Praxis suites for CI. Defects, branches and pull requests in Azure DevOps.
           </p>
         </article>
       </div>
@@ -304,6 +304,55 @@
           </div>
         </article>
 
+        <!-- Project: FocusLock -->
+        <article class="project" data-category="developer">
+          <div class="project-header">
+            <h3 class="project-name">
+              FocusLock <span class="project-context" data-i18n="fl.context">— in closed testing on Google Play</span>
+            </h3>
+            <p class="project-tech">
+              Kotlin · Jetpack Compose · Android Accessibility service · 10 languages
+            </p>
+          </div>
+
+          <div class="project-story">
+            <div class="story-block">
+              <span class="story-label" data-i18n="fl.label.problem">The Problem</span>
+              <p data-i18n="fl.problem">
+                Phone blockers are easy to switch off the moment you want to scroll: one tap in Settings, or uninstall, and the focus session is over.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="fl.label.thinking">The Thinking</span>
+              <p data-i18n="fl.thinking">
+                Make ending a lock cost real effort. You choose the price before you start: wait until the timer ends, or solve a set number of math questions to unlock early.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="fl.label.built">The Architecture</span>
+              <p data-i18n="fl.built">
+                A native Android app in Kotlin with Jetpack Compose. An Accessibility service watches which app comes to the front and shows the lock screen when it should be blocked; during a lock it also blocks Settings, app stores and the uninstall screen. The lock session is saved, so it survives a restart. Daily time limits per app can be set, and optional usage access sorts the app list by most-used apps, without storing or sending anything.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="fl.label.release">Release</span>
+              <p data-i18n="fl.release">
+                Translated into 10 languages, including Arabic. Signed, minified release builds, store listings, screenshots and a privacy policy are ready; the app is in Google Play closed testing before production.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="fl.label.limits">Known Limits</span>
+              <p data-i18n="fl.limits">
+                No ordinary app is fully unbreakable: Safe Mode, ADB or a factory reset can still get around it. Only a device-owner app could close those gaps.
+              </p>
+            </div>
+          </div>
+        </article>
+
         <!-- Project: Vectis Stock — Playwright (QA) -->
         <article class="project" data-category="qa">
           <div class="project-header">
@@ -329,8 +378,8 @@
               <span class="story-label" data-i18n="vs.label.built">What I Built</span>
               <p data-i18n="vs.built">
                 The module's automated non-regression suite, from scratch, in
-                Playwright and TypeScript with a Page Object Model. About 180
-                tests cover 10 reference-data screens end to end: create, edit,
+                Playwright and TypeScript with a Page Object Model. More than 400
+                tests cover 30+ reference-data screens end to end: create, edit,
                 delete, required fields, duplicates, records still in use,
                 filters, CSV/Excel/PDF export and Excel import. Tests also check
                 that a record created on a new screen shows up on the matching
@@ -344,7 +393,7 @@
                 Login happens once in a setup project and every worker reuses the
                 saved session. Each spec creates and cleans up its own data, so
                 specs are independent and replayable. The full suite runs in
-                about 20 minutes on 3 workers.
+                under 30 minutes in parallel.
               </p>
             </div>
 
@@ -523,7 +572,7 @@
           <div class="lesson-content">
             <span class="lesson-context" data-i18n="lessons.l1.context">Playwright · Vectis Stock</span>
             <h4 data-i18n="lessons.l1.title">Parallelism is a data-design problem, not a runner setting</h4>
-            <p data-i18n="lessons.l1.text">Turning on 3 workers is one line of config. Making it safe is the real work: every worker hits the same backend, so a duplicate-check test using a fixed name passes alone and fails in parallel, and a &quot;record still in use&quot; test breaks if another spec deletes its record. Each spec in the Stock suite owns its data (unique per run, created and cleaned up by the spec itself) and the login state is built once and shared read-only. That ownership model, not the worker count, is what keeps about 180 tests at about 20 minutes and replayable in any order.</p>
+            <p data-i18n="lessons.l1.text">Turning on 3 workers is one line of config. Making it safe is the real work: every worker hits the same backend, so a duplicate-check test using a fixed name passes alone and fails in parallel, and a &quot;record still in use&quot; test breaks if another spec deletes its record. Each spec in the Stock suite owns its data (unique per run, created and cleaned up by the spec itself) and the login state is built once and shared read-only. That ownership model, not the worker count, is what keeps 400+ tests under 30 minutes and replayable in any order.</p>
           </div>
         </article>
 
