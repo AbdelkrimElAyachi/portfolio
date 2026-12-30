@@ -121,7 +121,18 @@
             <span class="experience-period" data-i18n="exp.involys.period">June 2024 – Present</span>
           </div>
           <p class="experience-desc" data-i18n="exp.involys.desc">
-            Functional testing and test automation across Involys's ERP products for the Moroccan public sector. On the new version of Vectis (clients include CNSS, CIH Bank and Banque Centrale Populaire) I built the regression suite for the modernised modules and helped with data migration scripts and performance testing; for the new Stock modules I built the Playwright + TypeScript suite from scratch; on IAM I handled manual testing and bug tracking, then built its automated suite from scratch. I also support the Dyam project for Dyar Al Madina with manual and automated testing, and stabilised the older Vectis and Praxis suites for CI. Defects, branches and pull requests in Azure DevOps.
+            Functional testing and test automation across Involys's ERP products, for the Moroccan public sector and real estate. On Vectis (clients include CNSS, CIH Bank and Banque Centrale Populaire) I built the regression suite for the new version and made the older Selenium IDE suites reliable. For the new Stock modules I built the Playwright + TypeScript suite from scratch and worked on migration scripts and performance testing. IAM, a real-estate management product, and Dyam, a project for Dyar Al Madina, are both built on Praxis, Involys's base product: I built the Selenium WebDriver suite for IAM, test and automate on Dyam, and stabilised the older Praxis suites. I also write the functional documentation and the documentation of the automated tests. Defects, branches and pull requests in Azure DevOps.
+          </p>
+        </article>
+
+        <article class="experience-item">
+          <div class="experience-header">
+            <h3 class="experience-role" data-i18n="exp.albri.role">WordPress Web Developer (Internship)</h3>
+            <span class="experience-company" data-i18n="exp.albri.company">ALBRI WEB</span>
+            <span class="experience-period" data-i18n="exp.albri.period">July 2023 – September 2023</span>
+          </div>
+          <p class="experience-desc" data-i18n="exp.albri.desc">
+            Responsive websites with WordPress (custom themes and plugin integration), HTML, CSS and JavaScript. I also improved load times, cross-browser consistency and SEO, and fixed interface bugs in production.
           </p>
         </article>
       </div>
@@ -304,6 +315,58 @@
           </div>
         </article>
 
+        <!-- Project: Robust Matrix Factorization -->
+        <article class="project" data-category="developer">
+          <div class="project-header">
+            <h3 class="project-name">
+              Robust Matrix Factorization <span class="project-context" data-i18n="mf.context">— research project, team of 2, ISGA</span>
+            </h3>
+            <p class="project-tech">
+              Python · NumPy · pandas · pytest · Streamlit
+            </p>
+            <p class="project-links">
+              <a href="https://github.com/AbdelkrimElAyachi/robust-mf-huber" target="_blank" rel="noopener noreferrer" data-i18n="link.code">Code</a>
+            </p>
+          </div>
+
+          <div class="project-story">
+            <div class="story-block">
+              <span class="story-label" data-i18n="mf.label.problem">The Problem</span>
+              <p data-i18n="mf.problem">
+                Recommendation systems learn from ratings, but some ratings are wrong: a misclick, a joke, someone else using the account. A standard matrix factorization model takes those errors as seriously as the real ratings.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="mf.label.thinking">The Thinking</span>
+              <p data-i18n="mf.thinking">
+                Change only one thing, the loss function, so the comparison is fair. The Huber loss limits how much a single bad rating can pull the model. We tested one threshold for everyone, then one threshold per user.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="mf.label.built">The Experiment</span>
+              <p data-i18n="mf.built">
+                Five models compared on MovieLens 1M, with up to 20% of the training ratings replaced by random ones. Time-based split, settings chosen on validation data only, five random seeds, unit tests with pytest and a Streamlit demo.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="mf.label.results">What We Found</span>
+              <p data-i18n="mf.results">
+                With 20% noise, the standard model loses 26% of its ranking quality (NDCG@10); with the Huber loss it loses 10%, and 8% with a threshold per user. The honest part: the per-user threshold adds little, and simple methods such as popularity still rank better overall.
+              </p>
+            </div>
+
+            <div class="story-block">
+              <span class="story-label" data-i18n="mf.label.team">Context</span>
+              <p data-i18n="mf.team">
+                Research project at ISGA (December 2026), built as a team of two with Othmane El Khassouani.
+              </p>
+            </div>
+          </div>
+        </article>
+
         <!-- Project: FocusLock -->
         <article class="project" data-category="developer">
           <div class="project-header">
@@ -435,7 +498,7 @@
               <p data-i18n="vsel.generations">
                 Vectis has legacy Selenium IDE suites, originally written by
                 non-technical staff and run headless with selenese-runner;
-                Selenium WebDriver tests for newer modules such as IAM; and
+                Selenium WebDriver tests for newer products such as IAM; and
                 Playwright for the newest modules. I work across all three.
               </p>
             </div>
